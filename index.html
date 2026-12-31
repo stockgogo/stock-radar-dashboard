@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Radar 篩選看板</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c2e;
+      --card-2: #0f172a;
+      --border: #26334d;
+      --fg: #e5edf8;
+      --muted: #93a4be;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --cyan: #22d3ee;
+      --purple: #c084fc;
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --cyan: #0891b2;
+      --purple: #9333ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 12px 12px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .row-nowrap { display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .row-nowrap::-webkit-scrollbar { display: none; }
+    .title { font-size: 17px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .seg { display: inline-flex; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 2px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--fg);
+      border-radius: 10px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .seg .btn { border: none; background: transparent; color: var(--muted); border-radius: 9px; padding: 6px 12px; }
+    .seg .btn.active, .chip.active, .layer-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; flex: 0 0 auto;
+    }
+    .input, .select {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--fg);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; outline: none;
+    }
+    .extra-bar { display: none; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--border); }
+    .extra-bar.open { display: flex; }
+    @media (min-width: 680px) {
+      .extra-bar { display: flex !important; border-top: none; padding-top: 0; }
+      #mobile-settings-btn { display: none; }
+      .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; color: var(--fg); }
+    .kpi-lbl { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .stock-card {
+      text-align: left; width: 100%; background: var(--card); color: var(--fg);
+      border: 1px solid var(--border); border-left-width: 4px; border-radius: 16px;
+      padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .stock-card:hover { border-color: var(--primary); }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); color: var(--fg);
+    }
+    .score-pill {
+      display: inline-flex; align-items: baseline; gap: 2px; padding: 4px 9px;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; font-variant-numeric: tabular-nums;
+    }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tile { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+    .tile-lbl { font-size: 12px; color: var(--muted); }
+    .tile-val { font-size: 14px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); z-index: 50;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 680px) { .modal-bg { align-items: center; padding: 16px; } }
+    .modal-box {
+      width: 100%; max-width: 780px; max-height: 92vh; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 18px 18px 0 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    @media (min-width: 680px) { .modal-box { border-radius: 18px; } }
+    .modal-head {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .modal-body { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .chart-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 6px; overflow-x: auto; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .empty { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+    .layer-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="row">
+        <div>
+          <h1 class="title">Stock Radar 篩選看板</h1>
+          <p class="sub" id="updated-at">載入掃描資料中…</p>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn" id="theme-btn" title="切換深淺色">🌙</button>
+          <button type="button" class="btn" id="mobile-settings-btn">⚙️ 設定</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="seg" role="tablist">
+          <button type="button" class="btn market-btn" data-market="HK">港股 HK</button>
+          <button type="button" class="btn market-btn" data-market="US">美股 US</button>
+        </div>
+        <div class="seg" role="tablist">
+          <button type="button" class="btn style-btn" data-style="swing">中線 80%</button>
+          <button type="button" class="btn style-btn" data-style="short_term">短炒 20%</button>
+        </div>
+        <div class="extra-bar" id="extra-bar">
+          <input type="search" id="search-input" class="input" placeholder="搜尋代號或名稱…" style="width:140px;" />
+          <select id="sort-select" class="select">
+            <option value="score">排序：綜合評分</option>
+            <option value="rr">排序：中線 R:R</option>
+            <option value="target">排序：目標空間 %</option>
+          </select>
+          <button type="button" class="btn" id="color-btn">綠漲紅跌</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="card" id="climate-banner"></div>
+    <div class="kpis" id="kpi-strip"></div>
+    <div class="row-nowrap" id="filter-chips"></div>
+    <div class="grid-cards" id="stock-list"></div>
+    <p class="muted" style="text-align:center;margin:4px 0 0;">僅供觀察與統計分析，不構成投資建議或自動下單 • Stock Radar Sentinel</p>
+  </div>
+
+  <div class="modal-bg" id="detail-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <button type="button" class="btn" id="modal-back-btn">← 返回清單</button>
+        <div id="modal-title" style="font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <button type="button" class="btn" id="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="dashboard_data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.STOCK_RADAR_DATA || { generated_at: "", market_climates: {}, stats_by_market: {}, items: [], blocked_items: [] };
+      const state = {
+        market: "HK",
+        style: "swing",
+        filter: "all",
+        search: "",
+        sort: "score",
+        hkRedUp: false,
+        activeSymbol: null,
+        layers: { dow: true, pattern: true, bands: true, ma20: true }
+      };
+
+      // Theme detection & persistence
+      const savedTheme = localStorage.getItem("sr_theme");
+      if (savedTheme === "light" || (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches)) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+      function updateThemeIcon() {
+        document.getElementById("theme-btn").textContent = document.documentElement.getAttribute("data-theme") === "light" ? "☀️" : "🌙";
+      }
+      updateThemeIcon();
+
+      function esc(str) {
+        return String(str == null ? "" : str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+      }
+      function fmt(val, dec = 2, suffix = "") {
+        return (typeof val === "number" && isFinite(val)) ? val.toFixed(dec) + suffix : "缺失 (NaN)";
+      }
+      function fmtMoney(val, cur) {
+        if (typeof val !== "number" || !isFinite(val)) return "缺失 (NaN)";
+        if (Math.abs(val) >= 1e8) return (val / 1e8).toFixed(2) + " 億 " + cur;
+        if (Math.abs(val) >= 1e4) return (val / 1e4).toFixed(1) + " 萬 " + cur;
+        return val.toLocaleString() + " " + cur;
+      }
+      function tierColor(tier) {
+        if (tier === "TOP_HIGHLIGHT") return "var(--warning)";
+        if (tier === "CONFIRMED") return "var(--success)";
+        if (tier === "PRE_ALERT") return "var(--primary)";
+        return "var(--muted)";
+      }
+      function getCSS(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#94a3b8";
+      }
+
+      function allItems() {
+        return (DATA.items || []).concat(DATA.blocked_items || []);
+      }
+
+      function buildChartSVG(s) {
+        const bars = s.bars || [];
+        if (bars.length < 3) {
+          return `<div class="muted" style="padding:18px;text-align:center;">尚無足夠 K 線資料（下次收盤掃描後自動寫入互動圖表）。</div>`;
+        }
+        const cFg = getCSS("--fg"), cMuted = getCSS("--muted"), cBorder = getCSS("--border");
+        const cUp = state.hkRedUp ? getCSS("--error") : getCSS("--success");
+        const cDn = state.hkRedUp ? getCSS("--success") : getCSS("--error");
+        const cGreen = getCSS("--success"), cRed = getCSS("--error"), cWarn = getCSS("--warning"), cCyan = getCSS("--cyan"), cPurple = getCSS("--purple");
+        const lv = s.levels || {};
+        const sl = Number(lv.stop_loss), t2 = Number(lv.t2_target), t1 = Number(lv.t1_resistance), r2 = Number(lv.target_2r), close = Number((s.price || {}).close);
+
+        const W = 680, H = 275, padL = 10, padR = 116, padT = 18, padB = 24;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        let vals = bars.flatMap(b => [b.l, b.h]);
+        [sl, t2, r2].forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
+        let minP = Math.min(...vals), maxP = Math.max(...vals);
+        const span = Math.max(maxP - minP, 0.01);
+        minP -= span * 0.08; maxP += span * 0.08;
+
+        const xOf = i => padL + (i / Math.max(1, bars.length - 1)) * (plotW - 8) + 4;
+        const yOf = p => padT + ((maxP - p) / (maxP - minP)) * plotH;
+        const idxByDate = {};
+        bars.forEach((b, i) => { idxByDate[b.d] = i; });
+
+        let out = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="${esc(s.symbol)} K線圖">`;
+        for (let g = 0; g <= 3; g++) {
+          const gy = padT + (plotH / 3) * g;
+          out += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="${cBorder}" stroke-dasharray="3,4" stroke-opacity="0.6"/>`;
+        }
+        if (state.layers.bands && isFinite(close)) {
+          const bx0 = xOf(Math.max(0, bars.length - 10)), bx1 = W - padR;
+          if (isFinite(t2)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(t2)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(t2) - yOf(close)).toFixed(1)}" fill="${cGreen}" fill-opacity="0.14"/>`;
+          if (isFinite(sl)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(sl)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(sl) - yOf(close)).toFixed(1)}" fill="${cRed}" fill-opacity="0.14"/>`;
+        }
+        if (state.layers.ma20) {
+          const pts = bars.map((b, i) => (typeof b.ma20 === "number" && isFinite(b.ma20)) ? `${xOf(i).toFixed(1)},${yOf(b.ma20).toFixed(1)}` : null).filter(Boolean);
+          if (pts.length >= 2) out += `<polyline points="${pts.join(" ")}" fill="none" stroke="${cCyan}" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.85"/>`;
+        }
+        const cw = Math.max(3, Math.min(8, (plotW / bars.length) * 0.58));
+        bars.forEach((b, i) => {
+          const x = xOf(i), col = b.c >= b.o ? cUp : cDn;
+          const yt = yOf(Math.max(b.o, b.c)), yb = yOf(Math.min(b.o, b.c));
+          out += `<line x1="${x.toFixed(1)}" y1="${yOf(b.h).toFixed(1)}" x2="${x.toFixed(1)}" y2="${yOf(b.l).toFixed(1)}" stroke="${col}" stroke-width="1.2"/>`;
+          out += `<rect x="${(x - cw / 2).toFixed(1)}" y="${yt.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(2, yb - yt).toFixed(1)}" fill="${col}" rx="1"/>`;
+        });
+        if (state.layers.dow && (s.swings || []).length >= 2) {
+          const vis = s.swings.filter(sw => idxByDate[sw.d] !== undefined && isFinite(sw.p));
+          if (vis.length >= 2) out += `<polyline points="${vis.map(sw => `${xOf(idxByDate[sw.d]).toFixed(1)},${yOf(sw.p).toFixed(1)}`).join(" ")}" fill="none" stroke="${cMuted}" stroke-width="1.2" opacity="0.7"/>`;
+          vis.forEach(sw => {
+            const sx = xOf(idxByDate[sw.d]), sy = yOf(sw.p) + (sw.kind === "H" ? -7 : 13);
+            const lc = (sw.lbl === "HH" || sw.lbl === "HL") ? cGreen : ((sw.lbl === "LH" || sw.lbl === "LL") ? cRed : cMuted);
+            out += `<text x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" fill="${lc}" font-size="12" font-weight="700" text-anchor="middle">${esc(sw.lbl)}</text>`;
+          });
+        }
+        if (state.layers.pattern) {
+          if (s.s2b && isFinite(s.s2b.level)) {
+            const sx0 = idxByDate[s.s2b.level_date] !== undefined ? xOf(idxByDate[s.s2b.level_date]) : xOf(0);
+            const ly = yOf(s.s2b.level);
+            out += `<line x1="${sx0.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${W - padR}" y2="${ly.toFixed(1)}" stroke="${cWarn}" stroke-width="1.6"/>`;
+          }
+          if (s.s123) {
+            const tl = s.s123.tl || {};
+            if (idxByDate[tl.p1_date] !== undefined && idxByDate[tl.p2_date] !== undefined) {
+              const x1 = idxByDate[tl.p1_date], x2 = idxByDate[tl.p2_date];
+              if (x2 > x1) {
+                const slope = (tl.p2_price - tl.p1_price) / (x2 - x1);
+                const ex = Math.min(bars.length - 1, x2 + 18);
+                out += `<line x1="${xOf(x1).toFixed(1)}" y1="${yOf(tl.p1_price).toFixed(1)}" x2="${xOf(ex).toFixed(1)}" y2="${yOf(tl.p1_price + slope * (ex - x1)).toFixed(1)}" stroke="${cPurple}" stroke-width="1.5" stroke-dasharray="5,3"/>`;
+              }
+            }
+            const pts = [["P1", s.s123.p1], ["P2", s.s123.p2], ["P3", s.s123.p3]].filter(([, p]) => p && idxByDate[p.d] !== undefined && isFinite(p.p));
+            if (pts.length >= 2) {
+              out += `<polyline points="${pts.map(([, p]) => `${xOf(idxByDate[p.d]).toFixed(1)},${yOf(p.p).toFixed(1)}`).join(" ")}" fill="none" stroke="${cCyan}" stroke-width="2"/>`;
+              pts.forEach(([lbl, p]) => {
+                out += `<circle cx="${xOf(idxByDate[p.d]).toFixed(1)}" cy="${yOf(p.p).toFixed(1)}" r="4" fill="${cCyan}"/>`;
+                out += `<text x="${(xOf(idxByDate[p.d]) + 6).toFixed(1)}" y="${(yOf(p.p) + 4).toFixed(1)}" fill="${cCyan}" font-size="12" font-weight="700">${lbl}</text>`;
+              });
+            }
+          }
+        }
+        const levelLines = [];
+        if (isFinite(t2)) levelLines.push({ lbl: `T2 ${t2.toFixed(t2 >= 100 ? 1 : 2)}`, p: t2, col: cGreen, dash: "" });
+        if (isFinite(r2)) levelLines.push({ lbl: `2R ${r2.toFixed(r2 >= 100 ? 1 : 2)}`, p: r2, col: cCyan, dash: "3,3" });
+        const t1Same = Boolean(lv.t1_equals_t2) || (isFinite(t1) && isFinite(t2) && Math.abs(t1 - t2) / Math.max(Math.abs(t2), 1e-6) < 0.001);
+        if (!t1Same && isFinite(t1)) levelLines.push({ lbl: `T1 ${t1.toFixed(t1 >= 100 ? 1 : 2)}`, p: t1, col: cWarn, dash: "5,3" });
+        if (isFinite(sl)) levelLines.push({ lbl: `SL ${sl.toFixed(sl >= 100 ? 1 : 2)}`, p: sl, col: cRed, dash: "4,3" });
+        levelLines.sort((a, b) => b.p - a.p);
+        const placed = [];
+        levelLines.forEach(item => {
+          const ly = yOf(item.p);
+          out += `<line x1="${padL}" y1="${ly.toFixed(1)}" x2="${W - padR}" y2="${ly.toFixed(1)}" stroke="${item.col}" stroke-width="1.3" ${item.dash ? `stroke-dasharray="${item.dash}"` : ""}/>`;
+          let dy = Math.max(padT + 10, Math.min(H - padB - 2, ly + 4));
+          if (placed.length && dy - placed[placed.length - 1] < 16) dy = placed[placed.length - 1] + 16;
+          placed.push(dy);
+          out += `<text x="${(W - padR + 6).toFixed(1)}" y="${dy.toFixed(1)}" fill="${item.col}" font-size="12" font-weight="700">${esc(item.lbl)}</text>`;
+        });
+        out += `<text x="${padL}" y="${H - 6}" fill="${cMuted}" font-size="12">${esc(bars[0].d)} → ${esc(bars[bars.length - 1].d)} • ${state.hkRedUp ? "紅漲綠跌" : "綠漲紅跌"}</text>`;
+        out += `<text x="${W - padR}" y="${H - 6}" fill="${cFg}" font-size="12" text-anchor="end">${esc(s.symbol)}</text></svg>`;
+        return out;
+      }
+
+      function renderClimate() {
+        const cl = (DATA.market_climates || {})[state.market] || null;
+        const el = document.getElementById("climate-banner");
+        if (!cl) {
+          el.innerHTML = `<div class="muted">${state.market === "HK" ? "港股" : "美股"}本土大市氣候尚未產生，待收盤掃描後自動更新。</div>`;
+          return;
+        }
+        const tone = cl.regime === "BULLISH" ? "var(--success)" : (cl.regime === "NEUTRAL" ? "var(--primary)" : "var(--warning)");
+        el.innerHTML = `
+          <div class="row">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="badge" style="color:${tone};border-color:${tone};">${esc(cl.regime_zh || cl.regime)}</span>
+              <span style="font-size:12px;font-weight:600;">${esc((cl.summary_zh || "").split(" | ").slice(1).join(" ｜ ") || cl.summary_zh || "")}</span>
+            </div>
+            <span class="muted">${state.market === "HK" ? "#港股篩選" : "#美股篩選"}</span>
+          </div>`;
+      }
+
+      function getFiltered() {
+        const src = state.filter === "blocked" ? (DATA.blocked_items || []) : (DATA.items || []);
+        return src.filter(s => {
+          if (s.market !== state.market) return false;
+          if ((s.style_mode || "swing") !== state.style) return false;
+          if (state.filter === "top" && s.highlight_tier !== "TOP_HIGHLIGHT") return false;
+          if (state.filter === "123" && !(s.patterns || []).some(p => String(p.code || "").includes("123"))) return false;
+          if (state.filter === "2b" && !(s.patterns || []).some(p => String(p.code || "").includes("2b"))) return false;
+          if (state.filter === "forming" && s.highlight_tier !== "PRE_ALERT") return false;
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            return String(s.symbol || "").toLowerCase().includes(q) || String(s.name || "").toLowerCase().includes(q);
+          }
+          return true;
+        }).sort((a, b) => {
+          if (state.sort === "rr") return ((b.levels || {}).rr_ratio || 0) - ((a.levels || {}).rr_ratio || 0);
+          if (state.sort === "target") return ((b.levels || {}).t2_pct || 0) - ((a.levels || {}).t2_pct || 0);
+          return (b.score || 0) - (a.score || 0);
+        });
+      }
+
+      function renderKPIs() {
+        const items = (DATA.items || []).filter(s => s.market === state.market && (s.style_mode || "swing") === state.style);
+        const top = items.filter(s => s.highlight_tier === "TOP_HIGHLIGHT");
+        const st = (DATA.stats_by_market || {})[state.market] || {};
+        const blockedN = (st.blocked_low_rr != null) ? st.blocked_low_rr : (DATA.blocked_items || []).filter(s => s.market === state.market).length;
+        document.getElementById("kpi-strip").innerHTML = `
+          <div class="kpi" data-kpi="all"><div class="kpi-lbl">通過 R:R ≥ 2</div><div class="kpi-val">${items.length} 檔</div></div>
+          <div class="kpi" data-kpi="top"><div class="kpi-lbl">🔥 R:R ≥ 3 頂級</div><div class="kpi-val" style="color:var(--warning);">${top.length} 檔</div></div>
+          <div class="kpi" data-kpi="blocked"><div class="kpi-lbl">低風報已攔截</div><div class="kpi-val" style="color:var(--error);">${blockedN} 檔</div></div>`;
+        document.querySelectorAll(".kpi").forEach(el => el.addEventListener("click", () => { state.filter = el.dataset.kpi; renderBoard(); }));
+      }
+
+      function renderChips() {
+        const defs = [["all", "全部合格"], ["top", "🔥 頂級 (R:R≥3)"], ["123", "123 反轉"], ["2b", "2B 反轉"], ["forming", "👀 形成中預警"], ["blocked", "🚫 查看已攔截"]];
+        document.getElementById("filter-chips").innerHTML = defs.map(([id, lbl]) =>
+          `<button type="button" class="chip ${state.filter === id ? "active" : ""}" data-filter="${id}">${lbl}</button>`
+        ).join("");
+        document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { state.filter = b.dataset.filter; renderBoard(); }));
+      }
+
+      function renderList() {
+        const items = getFiltered();
+        const box = document.getElementById("stock-list");
+        if (!items.length) {
+          box.innerHTML = `<div class="empty" style="grid-column:1 / -1;"><div style="font-weight:700;">目前篩選條件下暫無標的</div><div class="muted" style="margin-top:4px;">可點選「全部合格」、切換市場或中線／短炒模式。</div></div>`;
+          return;
+        }
+        box.innerHTML = items.map(s => {
+          const lv = s.levels || {}, bp = s.breakout_prob || {}, bt = s.backtest || {};
+          const rr = lv.rr_ratio;
+          const rrCol = (rr >= 3) ? "var(--warning)" : ((rr >= 2) ? "var(--success)" : "var(--error)");
+          const pTxt = bp.has_event ? (bp.is_2b_context ? `假跌破 ${Math.round((bp.false_prob || 0) * 100)}%` : `真突破 ${Math.round((bp.true_prob || 0) * 100)}%`) : "區間觀察";
+          const btTxt = bt.samples > 0 ? `勝率 ${Math.round(bt.structural_win_rate_pct || 0)}% / ${(bt.avg_r >= 0 ? "+" : "")}${Number(bt.avg_r || 0).toFixed(2)}R (n=${bt.samples})` : "樣本不足";
+          const badges = (s.patterns || []).slice(0, 2).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`;
+          return `
+            <button type="button" class="stock-card" data-symbol="${esc(s.symbol)}" style="border-left-color:${tierColor(s.highlight_tier)};">
+              <div class="row" style="align-items:flex-start;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:15px;">${esc(s.symbol)}</strong>
+                    <span class="muted">${esc(s.name)}</span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
+                    ${s.highlight_tier === "TOP_HIGHLIGHT" ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">🔥 頂級</span>` : ""}
+                    ${s.highlight_tier === "BLOCKED_LOW_RR" ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🚫 已攔截</span>` : ""}
+                    ${badges}
+                  </div>
+                </div>
+                <div class="score-pill"><strong style="font-size:15px;">${fmt(s.score, 0)}</strong><span class="muted">/100</span></div>
+              </div>
+              <div class="metrics-3">
+                <div><div class="muted">中線風報比</div><div style="font-weight:800;color:${rrCol};margin-top:2px;">1 : ${fmt(rr, 2)}</div></div>
+                <div><div class="muted">止蝕 / 目標</div><div style="font-weight:700;margin-top:2px;">-${fmt(lv.sl_pct, 1, "%")} / +${fmt(lv.t2_pct, 1, "%")}</div></div>
+                <div><div class="muted">突破機率</div><div style="font-weight:700;margin-top:2px;">${esc(pTxt)}</div></div>
+              </div>
+              <div class="row muted"><span>2年回測：${esc(btTxt)}</span><span style="color:var(--primary);font-weight:700;">詳情與K線 →</span></div>
+            </button>`;
+        }).join("");
+        document.querySelectorAll(".stock-card").forEach(c => c.addEventListener("click", () => openModal(c.dataset.symbol)));
+      }
+
+      function renderBoard() {
+        renderClimate(); renderKPIs(); renderChips(); renderList();
+        document.querySelectorAll(".market-btn").forEach(b => b.classList.toggle("active", b.dataset.market === state.market));
+        document.querySelectorAll(".style-btn").forEach(b => b.classList.toggle("active", b.dataset.style === state.style));
+        document.getElementById("color-btn").textContent = state.hkRedUp ? "港股紅漲綠跌" : "綠漲紅跌";
+      }
+
+      function openModal(symbol) {
+        const s = allItems().find(x => x.symbol === symbol);
+        if (!s) return;
+        state.activeSymbol = symbol;
+        document.getElementById("modal-title").textContent = `${s.symbol} ${s.name}`;
+        renderModal(s);
+        document.getElementById("detail-modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        state.activeSymbol = null;
+        document.getElementById("detail-modal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function renderModal(s) {
+        const lv = s.levels || {}, pr = s.price || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, f = s.fundamentals || {};
+        const t1Same = Boolean(lv.t1_equals_t2) || (typeof lv.t1_resistance === "number" && typeof lv.t2_target === "number" && Math.abs(lv.t1_resistance - lv.t2_target) / Math.max(Math.abs(lv.t2_target), 1e-6) < 0.001);
+        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123 結構線"], ["bands", "SL/2R/T2 色帶"], ["ma20", "20MA 移動止損"]];
+        const factorMap = { volume_ratio: "突破量能倍數", candle_body_wick: "K線實體強度", mtf_alignment: "跨週期一致度", thrust_extension: "突破幅度乖離", momentum_confirm: "動能指標確認" };
+        const probHTML = bp.has_event ? `
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+            <span>${esc(bp.status_zh || "")}</span><span class="muted">n=${bp.sample_count || 0}</span>
+          </div>
+          <div style="width:100%;height:10px;border-radius:999px;overflow:hidden;display:flex;border:1px solid var(--border);margin:6px 0;">
+            <div style="width:${Math.round((bp.true_prob || 0) * 100)}%;background:var(--success);"></div>
+            <div style="width:${Math.round((bp.false_prob || 0) * 100)}%;background:var(--error);"></div>
+          </div>
+          <div class="grid-4">${Object.entries(bp.factors || {}).map(([k, v]) => `<div class="tile"><div class="tile-lbl">${esc(factorMap[k] || k)}</div><div class="tile-val">${Math.round(v * 100)} 分</div></div>`).join("")}</div>
+        ` : `<div class="muted">${esc(bp.status_zh || "區間中段觀察中")}</div>`;
+
+        const fwdRows = Object.entries(bt.forward_horizons || {}).map(([k, st]) => `
+          <tr><td><strong>${esc(k)}</strong></td><td>${fmt(st.win_rate_pct, 0, "%")}</td><td>${st.avg_return_pct >= 0 ? "+" : ""}${fmt(st.avg_return_pct, 1, "%")}</td><td style="color:var(--success);">+${fmt(st.avg_mfe_pct, 1, "%")}</td><td style="color:var(--error);">${fmt(st.avg_mae_pct, 1, "%")}</td></tr>`).join("");
+
+        document.getElementById("modal-body").innerHTML = `
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">${(s.patterns || []).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`}</div>
+              <strong>綜合評分 ${fmt(s.score, 1)} / 100</strong>
+            </div>
+            ${s.blocked_reason ? `<div style="color:var(--error);font-size:12px;font-weight:700;">🚫 ${esc(s.blocked_reason)}</div>` : ""}
+            <div class="muted">日線道氏：${esc(s.dow_daily)} ｜ 週線道氏：${esc(s.dow_weekly)} ｜ ${esc(s.vol_health)}</div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row">
+              <strong style="font-size:13px;">互動 K 線圖</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                ${layerDefs.map(([k, l]) => `<button type="button" class="layer-btn ${state.layers[k] ? "active" : ""}" data-layer="${k}">${l}</button>`).join("")}
+              </div>
+            </div>
+            <div class="chart-box">${buildChartSVG(s)}</div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row"><strong style="font-size:13px;">中線交易計劃</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">R:R = 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
+            <div class="grid-4">
+              <div class="tile"><div class="tile-lbl">現價</div><div class="tile-val">${fmt(pr.close)} ${esc(s.currency)}</div></div>
+              <div class="tile"><div class="tile-lbl">動態止蝕 SL</div><div class="tile-val" style="color:var(--error);">${fmt(lv.stop_loss)} (-${fmt(lv.sl_pct, 1, "%")})</div></div>
+              <div class="tile"><div class="tile-lbl">2R 賣一半鎖利</div><div class="tile-val" style="color:var(--primary);">${fmt(lv.target_2r)}</div></div>
+              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 中線目標"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (+${fmt(lv.t2_pct, 1, "%")})</div></div>
+            </div>
+            ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端阻力 T1：${fmt(lv.t1_resistance)} (+${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <strong style="font-size:13px;">綜合評分 6 項拆解（白話版）</strong>
+            ${(s.score_items || []).map(it => {
+              const pct = it.max ? Math.min(100, Math.round((it.score / it.max) * 100)) : 0;
+              const col = pct >= 75 ? "var(--success)" : (pct >= 50 ? "var(--primary)" : "var(--warning)");
+              return `<div><div class="row" style="font-size:12px;"><strong>${esc(it.label)}</strong><span>${fmt(it.score, 1)} / ${it.max}</span></div><div class="bar-track" style="margin:4px 0;"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div><div class="muted">${esc(it.reason)}</div></div>`;
+            }).join("")}
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+            <strong style="font-size:13px;">真／假突破機率評估</strong>
+            ${probHTML}
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row">
+              <strong style="font-size:13px;">2 年雙軌歷史回測</strong>
+              <span class="muted">${bt.samples > 0 ? `勝率 ${fmt(bt.structural_win_rate_pct, 0, "%")} ｜ 均 ${(bt.avg_r >= 0 ? "+" : "")}${fmt(bt.avg_r, 2, "R")} (n=${bt.samples})` : "樣本不足"}</span>
+            </div>
+            <div class="muted">${esc(bt.trailing_rule || "2R 減半鎖利推保本，餘 50% 沿 20MA 移動止損")}</div>
+            ${fwdRows ? `<div class="table-wrap"><table><thead><tr><th>觀察期</th><th>勝率</th><th>平均報酬</th><th>最大升幅 MFE</th><th>最大回撤 MAE</th></tr></thead><tbody>${fwdRows}</tbody></table></div>` : ""}
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+            <strong style="font-size:13px;">基本面摘要</strong>
+            <div class="grid-4">
+              <div class="tile"><div class="tile-lbl">市值</div><div class="tile-val" style="font-size:12px;">${fmtMoney(f.market_cap, s.currency)}</div></div>
+              <div class="tile"><div class="tile-lbl">20日均額</div><div class="tile-val" style="font-size:12px;">${fmtMoney(pr.avg_turnover_20, s.currency)}</div></div>
+              <div class="tile"><div class="tile-lbl">P/E｜ROE</div><div class="tile-val" style="font-size:12px;">${fmt(f.pe_ratio, 1)}｜${typeof f.roe === "number" ? (f.roe * 100).toFixed(1) + "%" : "NaN"}</div></div>
+              <div class="tile"><div class="tile-lbl">年增｜D/E</div><div class="tile-val" style="font-size:12px;">${typeof f.revenue_growth === "number" ? (f.revenue_growth * 100).toFixed(1) + "%" : "NaN"}｜${fmt(f.debt_to_equity, 1, "%")}</div></div>
+            </div>
+            ${(s.fundamental_notes || []).length ? `<div class="muted">${(s.fundamental_notes || []).map(esc).join(" ｜ ")}</div>` : ""}
+          </div>`;
+
+        document.querySelectorAll(".layer-btn").forEach(b => b.addEventListener("click", () => {
+          state.layers[b.dataset.layer] = !state.layers[b.dataset.layer];
+          renderModal(s);
+        }));
+      }
+
+      // Wire controls
+      document.querySelectorAll(".market-btn").forEach(b => b.addEventListener("click", () => { state.market = b.dataset.market; state.filter = "all"; renderBoard(); }));
+      document.querySelectorAll(".style-btn").forEach(b => b.addEventListener("click", () => { state.style = b.dataset.style; state.filter = "all"; renderBoard(); }));
+      document.getElementById("mobile-settings-btn").addEventListener("click", () => document.getElementById("extra-bar").classList.toggle("open"));
+      document.getElementById("search-input").addEventListener("input", e => { state.search = e.target.value.trim(); renderList(); });
+      document.getElementById("sort-select").addEventListener("change", e => { state.sort = e.target.value; renderList(); });
+      document.getElementById("color-btn").addEventListener("click", () => { state.hkRedUp = !state.hkRedUp; renderBoard(); if (state.activeSymbol) { const s = allItems().find(x => x.symbol === state.activeSymbol); if (s) renderModal(s); } });
+      document.getElementById("theme-btn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        if (next === "light") document.documentElement.setAttribute("data-theme", "light"); else document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("sr_theme", next); updateThemeIcon();
+        if (state.activeSymbol) { const s = allItems().find(x => x.symbol === state.activeSymbol); if (s) renderModal(s); }
+      });
+      document.getElementById("modal-back-btn").addEventListener("click", closeModal);
+      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+      document.getElementById("detail-modal").addEventListener("click", e => { if (e.target.id === "detail-modal") closeModal(); });
+
+      // Deep-link support (?symbol=0700.HK&market=HK)
+      const params = new URLSearchParams(window.location.search);
+      const qMkt = (params.get("market") || "").toUpperCase();
+      if (qMkt === "HK" || qMkt === "US") state.market = qMkt;
+      const qSym = (params.get("symbol") || "").trim().toUpperCase();
+
+      const genStr = DATA.generated_at ? `最後更新：${DATA.generated_at.replace("T", " ").slice(0, 16)} UTC` : "尚未執行收盤掃描";
+      document.getElementById("updated-at").textContent = genStr;
+
+      renderBoard();
+      if (qSym) {
+        const target = allItems().find(x => String(x.symbol || "").toUpperCase() === qSym);
+        if (target) {
+          state.market = target.market || state.market;
+          state.style = target.style_mode || "swing";
+          if (target.highlight_tier === "BLOCKED_LOW_RR") state.filter = "blocked";
+          renderBoard();
+          openModal(target.symbol);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

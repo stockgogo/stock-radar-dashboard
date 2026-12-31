@@ -75,7 +75,8 @@
       .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
     }
-    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 680px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; color: var(--fg); }
     .kpi-lbl { font-size: 12px; color: var(--muted); }
     .kpi-val { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -183,7 +184,7 @@
   <script src="dashboard_data.js"></script>
   <script>
     (function () {
-      const DATA = window.STOCK_RADAR_DATA || { generated_at: "", market_climates: {}, stats_by_market: {}, items: [], blocked_items: [] };
+      const DATA = window.STOCK_RADAR_DATA || { generated_at: "", market_climates: {}, stats_by_market: {}, items: [], warning_items: [], blocked_items: [] };
       const state = {
         market: "HK",
         style: "swing",
@@ -221,6 +222,7 @@
         if (tier === "TOP_HIGHLIGHT") return "var(--warning)";
         if (tier === "CONFIRMED") return "var(--success)";
         if (tier === "PRE_ALERT") return "var(--primary)";
+        if (tier === "TOP_WARNING" || tier === "PRE_WARNING") return "var(--error)";
         return "var(--muted)";
       }
       function getCSS(name) {
@@ -228,7 +230,7 @@
       }
 
       function allItems() {
-        return (DATA.items || []).concat(DATA.blocked_items || []);
+        return (DATA.items || []).concat(DATA.warning_items || []).concat(DATA.blocked_items || []);
       }
 
       function buildChartSVG(s) {
@@ -242,11 +244,12 @@
         const cGreen = getCSS("--success"), cRed = getCSS("--error"), cWarn = getCSS("--warning"), cCyan = getCSS("--cyan"), cPurple = getCSS("--purple");
         const lv = s.levels || {};
         const sl = Number(lv.stop_loss), t2 = Number(lv.t2_target), t1 = Number(lv.t1_resistance), r2 = Number(lv.target_2r), close = Number((s.price || {}).close);
+        const vcpPiv = s.svcp && isFinite(Number(s.svcp.pivot)) ? Number(s.svcp.pivot) : NaN;
 
-        const W = 680, H = 275, padL = 10, padR = 116, padT = 18, padB = 24;
+        const W = 680, H = 275, padL = 10, padR = 118, padT = 18, padB = 24;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         let vals = bars.flatMap(b => [b.l, b.h]);
-        [sl, t2, r2].forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
+        [sl, t2, r2, vcpPiv].forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
         let minP = Math.min(...vals), maxP = Math.max(...vals);
         const span = Math.max(maxP - minP, 0.01);
         minP -= span * 0.08; maxP += span * 0.08;
@@ -311,9 +314,15 @@
               });
             }
           }
+          if (isFinite(vcpPiv)) {
+            const vx0 = (s.svcp && idxByDate[s.svcp.pivot_date] !== undefined) ? xOf(idxByDate[s.svcp.pivot_date]) : xOf(0);
+            const vy = yOf(vcpPiv);
+            out += `<line x1="${vx0.toFixed(1)}" y1="${vy.toFixed(1)}" x2="${W - padR}" y2="${vy.toFixed(1)}" stroke="${cCyan}" stroke-width="1.8" stroke-dasharray="6,3"/>`;
+          }
         }
         const levelLines = [];
         if (isFinite(t2)) levelLines.push({ lbl: `T2 ${t2.toFixed(t2 >= 100 ? 1 : 2)}`, p: t2, col: cGreen, dash: "" });
+        if (isFinite(vcpPiv) && state.layers.pattern) levelLines.push({ lbl: `VCP ${vcpPiv.toFixed(vcpPiv >= 100 ? 1 : 2)}`, p: vcpPiv, col: cCyan, dash: "6,3" });
         if (isFinite(r2)) levelLines.push({ lbl: `2R ${r2.toFixed(r2 >= 100 ? 1 : 2)}`, p: r2, col: cCyan, dash: "3,3" });
         const t1Same = Boolean(lv.t1_equals_t2) || (isFinite(t1) && isFinite(t2) && Math.abs(t1 - t2) / Math.max(Math.abs(t2), 1e-6) < 0.001);
         if (!t1Same && isFinite(t1)) levelLines.push({ lbl: `T1 ${t1.toFixed(t1 >= 100 ? 1 : 2)}`, p: t1, col: cWarn, dash: "5,3" });
@@ -352,14 +361,19 @@
       }
 
       function getFiltered() {
-        const src = state.filter === "blocked" ? (DATA.blocked_items || []) : (DATA.items || []);
+        let src = DATA.items || [];
+        if (state.filter === "blocked") src = DATA.blocked_items || [];
+        else if (state.filter === "warnings") src = DATA.warning_items || [];
+        else if (state.filter === "earnings") src = (DATA.items || []).concat(DATA.warning_items || []);
+
         return src.filter(s => {
           if (s.market !== state.market) return false;
           if ((s.style_mode || "swing") !== state.style) return false;
           if (state.filter === "top" && s.highlight_tier !== "TOP_HIGHLIGHT") return false;
+          if (state.filter === "vcp" && !(s.has_vcp || (s.patterns || []).some(p => String(p.code || "").startsWith("vcp_")))) return false;
           if (state.filter === "123" && !(s.patterns || []).some(p => String(p.code || "").includes("123"))) return false;
           if (state.filter === "2b" && !(s.patterns || []).some(p => String(p.code || "").includes("2b"))) return false;
-          if (state.filter === "forming" && s.highlight_tier !== "PRE_ALERT") return false;
+          if (state.filter === "earnings" && !(s.has_earnings_anomaly || (s.earnings_watch || {}).has_anomaly || (s.earnings_watch || {}).is_upcoming)) return false;
           if (state.search) {
             const q = state.search.toLowerCase();
             return String(s.symbol || "").toLowerCase().includes(q) || String(s.name || "").toLowerCase().includes(q);
@@ -375,17 +389,28 @@
       function renderKPIs() {
         const items = (DATA.items || []).filter(s => s.market === state.market && (s.style_mode || "swing") === state.style);
         const top = items.filter(s => s.highlight_tier === "TOP_HIGHLIGHT");
+        const warns = (DATA.warning_items || []).filter(s => s.market === state.market && (s.style_mode || "swing") === state.style);
         const st = (DATA.stats_by_market || {})[state.market] || {};
         const blockedN = (st.blocked_low_rr != null) ? st.blocked_low_rr : (DATA.blocked_items || []).filter(s => s.market === state.market).length;
         document.getElementById("kpi-strip").innerHTML = `
-          <div class="kpi" data-kpi="all"><div class="kpi-lbl">通過 R:R ≥ 2</div><div class="kpi-val">${items.length} 檔</div></div>
-          <div class="kpi" data-kpi="top"><div class="kpi-lbl">🔥 R:R ≥ 3 頂級</div><div class="kpi-val" style="color:var(--warning);">${top.length} 檔</div></div>
-          <div class="kpi" data-kpi="blocked"><div class="kpi-lbl">低風報已攔截</div><div class="kpi-val" style="color:var(--error);">${blockedN} 檔</div></div>`;
+          <div class="kpi" data-kpi="all"><div class="kpi-lbl">🟢 買入機會</div><div class="kpi-val" style="color:var(--success);">${items.length} 檔</div></div>
+          <div class="kpi" data-kpi="top"><div class="kpi-lbl">🔥 頂級 R:R≥3</div><div class="kpi-val" style="color:var(--warning);">${top.length} 檔</div></div>
+          <div class="kpi" data-kpi="warnings"><div class="kpi-lbl">🔴 見頂警報</div><div class="kpi-val" style="color:var(--error);">${warns.length} 檔</div></div>
+          <div class="kpi" data-kpi="blocked"><div class="kpi-lbl">🚫 低風報攔截</div><div class="kpi-val" style="color:var(--muted);">${blockedN} 檔</div></div>`;
         document.querySelectorAll(".kpi").forEach(el => el.addEventListener("click", () => { state.filter = el.dataset.kpi; renderBoard(); }));
       }
 
       function renderChips() {
-        const defs = [["all", "全部合格"], ["top", "🔥 頂級 (R:R≥3)"], ["123", "123 反轉"], ["2b", "2B 反轉"], ["forming", "👀 形成中預警"], ["blocked", "🚫 查看已攔截"]];
+        const defs = [
+          ["all", "🟢 全部買入"],
+          ["top", "🔥 頂級 (R:R≥3)"],
+          ["vcp", "🎯 VCP 形態/回踩"],
+          ["123", "123 反轉"],
+          ["2b", "2B 反轉"],
+          ["earnings", "⚡ 業績倒數/異動"],
+          ["warnings", "🔴 見頂警報"],
+          ["blocked", "🚫 低R:R攔截"]
+        ];
         document.getElementById("filter-chips").innerHTML = defs.map(([id, lbl]) =>
           `<button type="button" class="chip ${state.filter === id ? "active" : ""}" data-filter="${id}">${lbl}</button>`
         ).join("");
@@ -396,16 +421,21 @@
         const items = getFiltered();
         const box = document.getElementById("stock-list");
         if (!items.length) {
-          box.innerHTML = `<div class="empty" style="grid-column:1 / -1;"><div style="font-weight:700;">目前篩選條件下暫無標的</div><div class="muted" style="margin-top:4px;">可點選「全部合格」、切換市場或中線／短炒模式。</div></div>`;
+          box.innerHTML = `<div class="empty" style="grid-column:1 / -1;"><div style="font-weight:700;">目前篩選條件下暫無標的</div><div class="muted" style="margin-top:4px;">可點選「🟢 全部買入」、「🔴 見頂警報」或切換港／美股市場。</div></div>`;
           return;
         }
         box.innerHTML = items.map(s => {
-          const lv = s.levels || {}, bp = s.breakout_prob || {}, bt = s.backtest || {};
+          const lv = s.levels || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
           const rr = lv.rr_ratio;
-          const rrCol = (rr >= 3) ? "var(--warning)" : ((rr >= 2) ? "var(--success)" : "var(--error)");
-          const pTxt = bp.has_event ? (bp.is_2b_context ? `假跌破 ${Math.round((bp.false_prob || 0) * 100)}%` : `真突破 ${Math.round((bp.true_prob || 0) * 100)}%`) : "區間觀察";
+          const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
+          const rrCol = isWarn ? "var(--error)" : ((rr >= 3) ? "var(--warning)" : ((rr >= 2) ? "var(--success)" : "var(--error)"));
           const btTxt = bt.samples > 0 ? `勝率 ${Math.round(bt.structural_win_rate_pct || 0)}% / ${(bt.avg_r >= 0 ? "+" : "")}${Number(bt.avg_r || 0).toFixed(2)}R (n=${bt.samples})` : "樣本不足";
+          const mfCol = (mf.flow_status === "STRONG_INFLOW" || mf.flow_status === "INFLOW") ? "var(--success)" : ((mf.flow_status === "STRONG_OUTFLOW" || mf.flow_status === "OUTFLOW") ? "var(--error)" : "var(--muted)");
+          const mfTxt = mf.flow_zh ? `${mf.flow_zh} ${mf.net_flow_5d_zh || ""}` : "資金平衡";
           const badges = (s.patterns || []).slice(0, 2).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`;
+          const ewBadge = ew.has_anomaly
+            ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚡ 業績前異動</span>`
+            : (ew.is_upcoming ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚠️ ${ew.days_to_earnings}日放榜</span>` : "");
           return `
             <button type="button" class="stock-card" data-symbol="${esc(s.symbol)}" style="border-left-color:${tierColor(s.highlight_tier)};">
               <div class="row" style="align-items:flex-start;">
@@ -416,16 +446,19 @@
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
                     ${s.highlight_tier === "TOP_HIGHLIGHT" ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">🔥 頂級</span>` : ""}
+                    ${isWarn ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🔴 見頂警報</span>` : ""}
+                    ${s.has_vcp ? `<span class="badge" style="color:var(--cyan);border-color:var(--cyan);">🎯 VCP</span>` : ""}
                     ${s.highlight_tier === "BLOCKED_LOW_RR" ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🚫 已攔截</span>` : ""}
+                    ${ewBadge}
                     ${badges}
                   </div>
                 </div>
                 <div class="score-pill"><strong style="font-size:15px;">${fmt(s.score, 0)}</strong><span class="muted">/100</span></div>
               </div>
               <div class="metrics-3">
-                <div><div class="muted">中線風報比</div><div style="font-weight:800;color:${rrCol};margin-top:2px;">1 : ${fmt(rr, 2)}</div></div>
-                <div><div class="muted">止蝕 / 目標</div><div style="font-weight:700;margin-top:2px;">-${fmt(lv.sl_pct, 1, "%")} / +${fmt(lv.t2_pct, 1, "%")}</div></div>
-                <div><div class="muted">突破機率</div><div style="font-weight:700;margin-top:2px;">${esc(pTxt)}</div></div>
+                <div><div class="muted">${isWarn ? "防守空間 R:R" : "中線風報比"}</div><div style="font-weight:800;color:${rrCol};margin-top:2px;">1 : ${fmt(rr, 2)}</div></div>
+                <div><div class="muted">止蝕 / 目標</div><div style="font-weight:700;margin-top:2px;">-${fmt(lv.sl_pct, 1, "%")} / ${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")}</div></div>
+                <div><div class="muted">5日資金流</div><div style="font-weight:700;color:${mfCol};margin-top:2px;">${esc(mfTxt)}</div></div>
               </div>
               <div class="row muted"><span>2年回測：${esc(btTxt)}</span><span style="color:var(--primary);font-weight:700;">詳情與K線 →</span></div>
             </button>`;
@@ -456,9 +489,10 @@
       }
 
       function renderModal(s) {
-        const lv = s.levels || {}, pr = s.price || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, f = s.fundamentals || {};
+        const lv = s.levels || {}, pr = s.price || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, f = s.fundamentals || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
+        const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
         const t1Same = Boolean(lv.t1_equals_t2) || (typeof lv.t1_resistance === "number" && typeof lv.t2_target === "number" && Math.abs(lv.t1_resistance - lv.t2_target) / Math.max(Math.abs(lv.t2_target), 1e-6) < 0.001);
-        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123 結構線"], ["bands", "SL/2R/T2 色帶"], ["ma20", "20MA 移動止損"]];
+        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123/VCP 結構線"], ["bands", "SL/2R/T2 色帶"], ["ma20", "20MA 移動止損"]];
         const factorMap = { volume_ratio: "突破量能倍數", candle_body_wick: "K線實體強度", mtf_alignment: "跨週期一致度", thrust_extension: "突破幅度乖離", momentum_confirm: "動能指標確認" };
         const probHTML = bp.has_event ? `
           <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
@@ -474,12 +508,19 @@
         const fwdRows = Object.entries(bt.forward_horizons || {}).map(([k, st]) => `
           <tr><td><strong>${esc(k)}</strong></td><td>${fmt(st.win_rate_pct, 0, "%")}</td><td>${st.avg_return_pct >= 0 ? "+" : ""}${fmt(st.avg_return_pct, 1, "%")}</td><td style="color:var(--success);">+${fmt(st.avg_mfe_pct, 1, "%")}</td><td style="color:var(--error);">${fmt(st.avg_mae_pct, 1, "%")}</td></tr>`).join("");
 
+        const mfCol = (mf.flow_status === "STRONG_INFLOW" || mf.flow_status === "INFLOW") ? "var(--success)" : ((mf.flow_status === "STRONG_OUTFLOW" || mf.flow_status === "OUTFLOW") ? "var(--error)" : "var(--fg)");
+        const vcpNote = s.svcp ? `<div style="color:var(--cyan);font-size:12px;font-weight:700;">🎯 ${esc(s.svcp.name_zh || "VCP")}｜樞紐位 ${fmt(s.svcp.pivot)}｜收縮 ${(s.svcp.contractions || []).map(x => x + "%").join(" → ")}</div>` : "";
+
         document.getElementById("modal-body").innerHTML = `
           <div class="card" style="display:flex;flex-direction:column;gap:6px;">
             <div class="row">
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">${(s.patterns || []).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${isWarn ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🔴 見頂／轉弱警報</span>` : `<span class="badge" style="color:var(--success);border-color:var(--success);">🟢 看多觀察</span>`}
+                ${(s.patterns || []).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`}
+              </div>
               <strong>綜合評分 ${fmt(s.score, 1)} / 100</strong>
             </div>
+            ${vcpNote}
             ${s.blocked_reason ? `<div style="color:var(--error);font-size:12px;font-weight:700;">🚫 ${esc(s.blocked_reason)}</div>` : ""}
             <div class="muted">日線道氏：${esc(s.dow_daily)} ｜ 週線道氏：${esc(s.dow_weekly)} ｜ ${esc(s.vol_health)}</div>
           </div>
@@ -495,14 +536,25 @@
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="row"><strong style="font-size:13px;">中線交易計劃</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">R:R = 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
+            <div class="row"><strong style="font-size:13px;">資金流入／流出與業績雷達</strong><strong style="color:${mfCol};font-size:12px;">${esc(mf.flow_zh || "資金平衡")}</strong></div>
+            <div class="grid-4">
+              <div class="tile"><div class="tile-lbl">5日估算淨流</div><div class="tile-val" style="font-size:13px;color:${mfCol};">${esc(mf.net_flow_5d_zh || "N/A")}</div></div>
+              <div class="tile"><div class="tile-lbl">20日估算淨流</div><div class="tile-val" style="font-size:13px;">${esc(mf.net_flow_20d_zh || "N/A")}</div></div>
+              <div class="tile"><div class="tile-lbl">CMF(20)｜OBV</div><div class="tile-val" style="font-size:12px;">${typeof mf.cmf_20 === "number" ? (mf.cmf_20 >= 0 ? "+" : "") + mf.cmf_20.toFixed(2) : "N/A"}｜${esc(mf.obv_trend_zh || "平衡")}</div></div>
+              <div class="tile"><div class="tile-lbl">下次放榜日</div><div class="tile-val" style="font-size:12px;color:${ew.is_upcoming || ew.has_anomaly ? "var(--warning)" : "var(--fg)"};">${esc(ew.earnings_date || "暫無紀錄")}${typeof ew.days_to_earnings === "number" ? ` (${ew.days_to_earnings}日)` : ""}</div></div>
+            </div>
+            ${ew.summary_zh ? `<div class="muted" style="color:${ew.has_anomaly || ew.is_upcoming ? "var(--warning)" : "var(--muted)"};font-weight:${ew.has_anomaly ? "700" : "400"};">${esc(ew.summary_zh)}</div>` : ""}
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row"><strong style="font-size:13px;">${isWarn ? "防守／回撤參考價位" : "中線交易計劃"}</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">R:R = 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
             <div class="grid-4">
               <div class="tile"><div class="tile-lbl">現價</div><div class="tile-val">${fmt(pr.close)} ${esc(s.currency)}</div></div>
               <div class="tile"><div class="tile-lbl">動態止蝕 SL</div><div class="tile-val" style="color:var(--error);">${fmt(lv.stop_loss)} (-${fmt(lv.sl_pct, 1, "%")})</div></div>
               <div class="tile"><div class="tile-lbl">2R 賣一半鎖利</div><div class="tile-val" style="color:var(--primary);">${fmt(lv.target_2r)}</div></div>
-              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 中線目標"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (+${fmt(lv.t2_pct, 1, "%")})</div></div>
+              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 中線目標"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")})</div></div>
             </div>
-            ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端阻力 T1：${fmt(lv.t1_resistance)} (+${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
+            ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端關鍵位 T1：${fmt(lv.t1_resistance)} (${isWarn ? "-" : "+"}${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
@@ -578,6 +630,7 @@
           state.market = target.market || state.market;
           state.style = target.style_mode || "swing";
           if (target.highlight_tier === "BLOCKED_LOW_RR") state.filter = "blocked";
+          else if (target.signal_side === "bearish_warning" || target.highlight_tier === "TOP_WARNING" || target.highlight_tier === "PRE_WARNING") state.filter = "warnings";
           renderBoard();
           openModal(target.symbol);
         }

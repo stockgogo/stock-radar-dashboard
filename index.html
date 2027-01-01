@@ -193,7 +193,7 @@
         sort: "score",
         hkRedUp: false,
         activeSymbol: null,
-        layers: { dow: true, pattern: true, bands: true, ma20: true }
+        layers: { dow: true, pattern: true, bands: true, ma20: true, fib: true }
       };
 
       // Theme detection & persistence
@@ -241,15 +241,17 @@
         const cFg = getCSS("--fg"), cMuted = getCSS("--muted"), cBorder = getCSS("--border");
         const cUp = state.hkRedUp ? getCSS("--error") : getCSS("--success");
         const cDn = state.hkRedUp ? getCSS("--success") : getCSS("--error");
-        const cGreen = getCSS("--success"), cRed = getCSS("--error"), cWarn = getCSS("--warning"), cCyan = getCSS("--cyan"), cPurple = getCSS("--purple");
+        const cGreen = getCSS("--success"), cRed = getCSS("--error"), cWarn = getCSS("--warning"), cCyan = getCSS("--cyan"), cPurple = getCSS("--purple"), cGold = "#eab308";
         const lv = s.levels || {};
         const sl = Number(lv.stop_loss), t2 = Number(lv.t2_target), t1 = Number(lv.t1_resistance), r2 = Number(lv.target_2r), close = Number((s.price || {}).close);
         const vcpPiv = s.svcp && isFinite(Number(s.svcp.pivot)) ? Number(s.svcp.pivot) : NaN;
+        const fibObj = s.fib || {};
+        const fib618 = isFinite(Number(fibObj.fib_618)) ? Number(fibObj.fib_618) : NaN;
 
-        const W = 680, H = 275, padL = 10, padR = 118, padT = 18, padB = 24;
+        const W = 680, H = 275, padL = 10, padR = 122, padT = 18, padB = 24;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         let vals = bars.flatMap(b => [b.l, b.h]);
-        [sl, t2, r2, vcpPiv].forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
+        [sl, t2, r2, vcpPiv, fib618].forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
         let minP = Math.min(...vals), maxP = Math.max(...vals);
         const span = Math.max(maxP - minP, 0.01);
         minP -= span * 0.08; maxP += span * 0.08;
@@ -323,6 +325,10 @@
         const levelLines = [];
         if (isFinite(t2)) levelLines.push({ lbl: `T2 ${t2.toFixed(t2 >= 100 ? 1 : 2)}`, p: t2, col: cGreen, dash: "" });
         if (isFinite(vcpPiv) && state.layers.pattern) levelLines.push({ lbl: `VCP ${vcpPiv.toFixed(vcpPiv >= 100 ? 1 : 2)}`, p: vcpPiv, col: cCyan, dash: "6,3" });
+        if (isFinite(fib618) && state.layers.fib) {
+          const fRole = fibObj.role_zh === "阻力" ? "阻" : (fibObj.role_zh === "支持" ? "支" : "");
+          levelLines.push({ lbl: `0.618${fRole} ${fib618.toFixed(fib618 >= 100 ? 1 : 2)}`, p: fib618, col: cGold, dash: "2,3" });
+        }
         if (isFinite(r2)) levelLines.push({ lbl: `2R ${r2.toFixed(r2 >= 100 ? 1 : 2)}`, p: r2, col: cCyan, dash: "3,3" });
         const t1Same = Boolean(lv.t1_equals_t2) || (isFinite(t1) && isFinite(t2) && Math.abs(t1 - t2) / Math.max(Math.abs(t2), 1e-6) < 0.001);
         if (!t1Same && isFinite(t1)) levelLines.push({ lbl: `T1 ${t1.toFixed(t1 >= 100 ? 1 : 2)}`, p: t1, col: cWarn, dash: "5,3" });
@@ -492,7 +498,7 @@
         const lv = s.levels || {}, pr = s.price || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, f = s.fundamentals || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
         const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
         const t1Same = Boolean(lv.t1_equals_t2) || (typeof lv.t1_resistance === "number" && typeof lv.t2_target === "number" && Math.abs(lv.t1_resistance - lv.t2_target) / Math.max(Math.abs(lv.t2_target), 1e-6) < 0.001);
-        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123/VCP 結構線"], ["bands", "SL/2R/T2 色帶"], ["ma20", "20MA 移動止損"]];
+        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123/VCP 結構線"], ["fib", "黃金比率 0.618"], ["bands", "SL/2R/T2 色帶"], ["ma20", "20MA 移動止損"]];
         const factorMap = { volume_ratio: "突破量能倍數", candle_body_wick: "K線實體強度", mtf_alignment: "跨週期一致度", thrust_extension: "突破幅度乖離", momentum_confirm: "動能指標確認" };
         const probHTML = bp.has_event ? `
           <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
@@ -510,8 +516,17 @@
 
         const mfCol = (mf.flow_status === "STRONG_INFLOW" || mf.flow_status === "INFLOW") ? "var(--success)" : ((mf.flow_status === "STRONG_OUTFLOW" || mf.flow_status === "OUTFLOW") ? "var(--error)" : "var(--fg)");
         const vcpNote = s.svcp ? `<div style="color:var(--cyan);font-size:12px;font-weight:700;">🎯 ${esc(s.svcp.name_zh || "VCP")}｜樞紐位 ${fmt(s.svcp.pivot)}｜收縮 ${(s.svcp.contractions || []).map(x => x + "%").join(" → ")}</div>` : "";
+        const prof = s.profile || {};
+        const profBadge = prof.badge_zh || s.sector || "";
+        const profSummary = prof.summary_zh || "";
+        const profileCardHTML = (profBadge || profSummary) ? `
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;padding:10px 14px;">
+            ${profBadge ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="badge" style="color:var(--cyan);border-color:var(--cyan);">🏢 ${esc(profBadge)}</span></div>` : ""}
+            ${profSummary ? `<div style="font-size:13px;line-height:1.55;color:var(--fg);opacity:0.92;">${esc(profSummary)}</div>` : ""}
+          </div>` : "";
 
         document.getElementById("modal-body").innerHTML = `
+          ${profileCardHTML}
           <div class="card" style="display:flex;flex-direction:column;gap:6px;">
             <div class="row">
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -555,6 +570,7 @@
               <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 中線目標"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")})</div></div>
             </div>
             ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端關鍵位 T1：${fmt(lv.t1_resistance)} (${isWarn ? "-" : "+"}${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
+            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">黃金比率 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">

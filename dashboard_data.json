@@ -999,7 +999,23 @@
           "v": 8583036.0,
           "ma20": 185.6425
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "半導體晶圓製造設備",
+        "badge_zh": "科技 · 半導體晶圓製造設備",
+        "summary_zh": "泛林集團 (Lam Research) 為全球頂尖半導體晶圓製造設備龍頭，主力生產蝕刻、薄膜沉積及清洗機台，廣泛供應先進製程與記憶體晶圓廠。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 351.9983,
+        "swing_low": 170.61,
+        "fib_618": 282.708,
+        "fib_382": 239.9003,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 64.09
+      }
     },
     {
       "symbol": "GWW",
@@ -1886,7 +1902,23 @@
           "v": 185886.0,
           "ma20": 1428.6505
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "工業耗材與維護分銷",
+        "badge_zh": "工業與基建 · 工業耗材與維護分銷",
+        "summary_zh": "W.W. Grainger 為北美最大工業維護、維修與營運 (MRO) 產品分銷商，向製造業、政府與基建客戶供應逾百萬種工業設備耗材。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 1518.7805,
+        "swing_low": 1237.8568,
+        "fib_618": 1345.1697,
+        "fib_382": 1411.4676,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -3.54
+      }
     },
     {
       "symbol": "TT",
@@ -2773,7 +2805,23 @@
           "v": 853622.0,
           "ma20": 398.931
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "",
+        "badge_zh": "工業與基建",
+        "summary_zh": "Trane Technologies plc 屬「工業與基建」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 482.9574,
+        "swing_low": 379.25,
+        "fib_618": 443.3412,
+        "fib_382": 418.8662,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 16.54
+      }
     },
     {
       "symbol": "0066.HK",
@@ -3689,7 +3737,23 @@
           "v": 1631808.0,
           "ma20": 30.972
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "鐵路營運與物業",
+        "badge_zh": "工業與基建 · 鐵路營運與物業",
+        "summary_zh": "港鐵公司為香港唯一鐵路營運商，核心業務涵蓋本地及過境鐵路運輸、車站商務、上蓋物業發展及商場租賃。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 34.98,
+        "swing_low": 30.18,
+        "fib_618": 33.1464,
+        "fib_382": 32.0136,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 5.56
+      }
     },
     {
       "symbol": "0836.HK",
@@ -4576,7 +4640,23 @@
           "v": 9617328.0,
           "ma20": 19.8145
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "公用事業",
+        "industry_zh": "發電與新能源",
+        "badge_zh": "公用事業 · 發電與新能源",
+        "summary_zh": "華潤電力為中國大型綜合發電企業，業務涵蓋火力發電、風電及光伏等清潔能源電廠營運。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 21.1,
+        "swing_low": 18.52,
+        "fib_618": 19.5056,
+        "fib_382": 20.1144,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -7.29
+      }
     },
     {
       "symbol": "1398.HK",
@@ -5442,7 +5522,23 @@
           "v": 314319469.0,
           "ma20": 7.7362
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "金融服務",
+        "industry_zh": "大型國有商業銀行",
+        "badge_zh": "金融服務 · 大型國有商業銀行",
+        "summary_zh": "中國工商銀行（工行）為全球資產規模最大的商業銀行，主營企業貸款、個人銀行、理財及結算業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 8.18,
+        "swing_low": 7.165,
+        "fib_618": 7.5527,
+        "fib_382": 7.7923,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -7.56
+      }
     },
     {
       "symbol": "0322.HK",
@@ -6321,7 +6417,23 @@
           "v": 2293248.0,
           "ma20": 13.533
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "必需消費",
+        "industry_zh": "包裝食品與飲品",
+        "badge_zh": "必需消費 · 包裝食品與飲品",
+        "summary_zh": "康師傅控股為中國龍頭即食麵及即飲茶飲料生產商，擁有覆蓋全國的生產基地與分銷網絡。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 14.17,
+        "swing_low": 11.32,
+        "fib_618": 12.4087,
+        "fib_382": 13.0813,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -11.81
+      }
     },
     {
       "symbol": "D",
@@ -7229,7 +7341,23 @@
           "v": 2820360.0,
           "ma20": 66.1441
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "公用事業",
+        "industry_zh": "",
+        "badge_zh": "公用事業",
+        "summary_zh": "Dominion Energy, Inc. 屬「公用事業」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 70.4099,
+        "swing_low": 58.8714,
+        "fib_618": 63.2791,
+        "fib_382": 66.0022,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -3.61
+      }
     },
     {
       "symbol": "LMT",
@@ -8129,7 +8257,23 @@
           "v": 799696.0,
           "ma20": 614.0895
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "航太與國防軍工",
+        "badge_zh": "工業與基建 · 航太與國防軍工",
+        "summary_zh": "洛克希德馬丁 (Lockheed Martin) 為全球最大國防軍工承包商，主力研製 F-35 戰機、導彈防禦系統及太空衛星設備。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 653.1267,
+        "swing_low": 494.07,
+        "fib_618": 554.8297,
+        "fib_382": 592.367,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -11.77
+      }
     },
     {
       "symbol": "MO",
@@ -8994,7 +9138,23 @@
           "v": 5006813.0,
           "ma20": 76.0157
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "必需消費",
+        "industry_zh": "美國煙草與無煙製品",
+        "badge_zh": "必需消費 · 美國煙草與無煙製品",
+        "summary_zh": "奧馳亞 (Altria) 為美國最大煙草企業，擁有萬寶路 (Marlboro) 美國業務及口服尼古丁袋等高現金流高息業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 79.1586,
+        "swing_low": 64.8369,
+        "fib_618": 70.3078,
+        "fib_382": 73.6877,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -8.23
+      }
     },
     {
       "symbol": "2800.HK",
@@ -9912,7 +10072,23 @@
           "v": 273631303.0,
           "ma20": 22.5356
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "交易所買賣基金 (ETF)",
+        "industry_zh": "追蹤恒生指數",
+        "badge_zh": "交易所買賣基金 (ETF) · 追蹤恒生指數",
+        "summary_zh": "盈富基金為香港規模最大、交投最活躍的 ETF，緊密追蹤香港恒生指數 (HSI) 整體表現。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 25.02,
+        "swing_low": 21.88,
+        "fib_618": 23.8205,
+        "fib_382": 23.0795,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 3.93
+      }
     },
     {
       "symbol": "XOM",
@@ -10767,7 +10943,23 @@
           "v": 21993406.0,
           "ma20": 157.9155
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "能源",
+        "industry_zh": "全球綜合石油與化工巨頭",
+        "badge_zh": "能源 · 全球綜合石油與化工巨頭",
+        "summary_zh": "埃克森美孚 (ExxonMobil) 為美國最大跨國綜合石油天然氣巨頭，業務涵蓋全球油氣開採、液化天然氣、煉油及石化。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 187.3177,
+        "swing_low": 145.68,
+        "fib_618": 171.4121,
+        "fib_382": 161.5856,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 4.69
+      }
     },
     {
       "symbol": "0939.HK",
@@ -11633,7 +11825,23 @@
           "v": 219110897.0,
           "ma20": 10.084
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "金融服務",
+        "industry_zh": "大型國有商業銀行",
+        "badge_zh": "金融服務 · 大型國有商業銀行",
+        "summary_zh": "中國建設銀行為中國四大國有銀行之一，核心業務涵蓋基建企業貸款、個人住房按揭及綜合金融服務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 10.76,
+        "swing_low": 9.2394,
+        "fib_618": 9.8203,
+        "fib_382": 10.1791,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -8.56
+      }
     },
     {
       "symbol": "CSX",
@@ -12488,7 +12696,23 @@
           "v": 6237144.0,
           "ma20": 49.2345
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "",
+        "badge_zh": "工業與基建",
+        "summary_zh": "CSX Corporation 屬「工業與基建」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 53.31,
+        "swing_low": 45.7251,
+        "fib_618": 48.6225,
+        "fib_382": 50.4126,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -1.07
+      }
     },
     {
       "symbol": "XLP",
@@ -13374,7 +13598,23 @@
           "v": 6637240.0,
           "ma20": 88.8732
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "交易所買賣基金 (ETF)",
+        "industry_zh": "美國必需消費板塊 ETF",
+        "badge_zh": "交易所買賣基金 (ETF) · 美國必需消費板塊 ETF",
+        "summary_zh": "標普必需消費板塊 ETF 追蹤超市零售、食品飲品及日用品等具防守性的消費龍頭。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 92.8129,
+        "swing_low": 79.2994,
+        "fib_618": 84.4616,
+        "fib_382": 87.6507,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -3.89
+      }
     },
     {
       "symbol": "2618.HK",
@@ -14255,7 +14495,23 @@
           "v": 4834171.0,
           "ma20": 9.2052
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "一體化供應鏈物流",
+        "badge_zh": "工業與基建 · 一體化供應鏈物流",
+        "summary_zh": "京東物流為京東旗下技術驅動供應鏈物流企業，主營倉配一體化服務、快遞快運及企業供應鏈解決方案。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 10.89,
+        "swing_low": 8.405,
+        "fib_618": 9.9407,
+        "fib_382": 9.3543,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 3.6
+      }
     },
     {
       "symbol": "VRSN",
@@ -15121,7 +15377,23 @@
           "v": 393313.0,
           "ma20": 333.7685
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "",
+        "badge_zh": "科技",
+        "summary_zh": "VeriSign, Inc. 屬「科技」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 354.84,
+        "swing_low": 279.0253,
+        "fib_618": 307.9865,
+        "fib_382": 325.8788,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -12.0
+      }
     },
     {
       "symbol": "XLK",
@@ -16023,7 +16295,23 @@
           "v": 8026293.0,
           "ma20": 161.8986
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "交易所買賣基金 (ETF)",
+        "industry_zh": "美國科技板塊 ETF",
+        "badge_zh": "交易所買賣基金 (ETF) · 美國科技板塊 ETF",
+        "summary_zh": "標普科技板塊 ETF 追蹤 S&P 500 內的軟件、硬件與半導體科技龍頭股（微軟、蘋果、輝達等）。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 202.9408,
+        "swing_low": 147.8647,
+        "fib_618": 181.9017,
+        "fib_382": 168.9038,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 11.6
+      }
     },
     {
       "symbol": "XLV",
@@ -16888,7 +17176,23 @@
           "v": 7423950.0,
           "ma20": 180.0143
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "交易所買賣基金 (ETF)",
+        "industry_zh": "美國醫療保健板塊 ETF",
+        "badge_zh": "交易所買賣基金 (ETF) · 美國醫療保健板塊 ETF",
+        "summary_zh": "標普醫療保健板塊 ETF 追蹤美國大型製藥、生物科技、醫療器械及醫療保險企業（禮來、聯合健康等）。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 191.5487,
+        "swing_low": 164.5275,
+        "fib_618": 174.8496,
+        "fib_382": 181.2266,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -2.68
+      }
     },
     {
       "symbol": "HPE",
@@ -17772,7 +18076,23 @@
           "v": 8763639.0,
           "ma20": 46.8346
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "",
+        "badge_zh": "科技",
+        "summary_zh": "Hewlett Packard Enterprise Comp 屬「科技」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 73.2949,
+        "swing_low": 36.9065,
+        "fib_618": 59.3945,
+        "fib_382": 50.8069,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 21.99
+      }
     },
     {
       "symbol": "CMI",
@@ -18648,7 +18968,23 @@
           "v": 517182.0,
           "ma20": 439.405
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "動力引擎與發電機組",
+        "badge_zh": "工業與基建 · 動力引擎與發電機組",
+        "summary_zh": "康明斯 (Cummins) 為全球領先柴油／天然氣發動機、數據中心備用發電機組及氫能動力系統製造商。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 545.5555,
+        "swing_low": 400.51,
+        "fib_618": 490.1481,
+        "fib_382": 455.9174,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 10.6
+      }
     },
     {
       "symbol": "FTV",
@@ -19519,7 +19855,23 @@
           "v": 1421451.0,
           "ma20": 64.8175
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "工業精密測試與醫療儀器",
+        "badge_zh": "科技 · 工業精密測試與醫療儀器",
+        "summary_zh": "Fortive 專注精密工業測試測量儀器（如 Fluke、Tektronix）、智能營運軟件及醫療滅菌與監測設備。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 68.88,
+        "swing_low": 54.5821,
+        "fib_618": 60.0439,
+        "fib_382": 63.4182,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -5.14
+      }
     },
     {
       "symbol": "1038.HK",
@@ -20382,7 +20734,23 @@
           "v": 1162623.0,
           "ma20": 71.5575
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "公用事業",
+        "industry_zh": "全球基建投資",
+        "badge_zh": "公用事業 · 全球基建投資",
+        "summary_zh": "長江基建為長和系旗下跨國基建公司，投資英國、澳洲、歐洲及香港受規管電網、水務、燃氣與交通項目。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 74.5,
+        "swing_low": 64.35,
+        "fib_618": 68.2273,
+        "fib_382": 70.6227,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -4.31
+      }
     },
     {
       "symbol": "2628.HK",
@@ -21247,7 +21615,23 @@
           "v": 12871397.0,
           "ma20": 22.649
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "金融服務",
+        "industry_zh": "人壽保險龍頭",
+        "badge_zh": "金融服務 · 人壽保險龍頭",
+        "summary_zh": "中國人壽為中國內地規模最大的人壽保險公司，主營個人及團體壽險、年金及健康保險與投資資產管理。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 28.4588,
+        "swing_low": 21.02,
+        "fib_618": 25.6172,
+        "fib_382": 23.8616,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 9.2
+      }
     },
     {
       "symbol": "1299.HK",
@@ -22163,7 +22547,23 @@
           "v": 8293010.0,
           "ma20": 72.75
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "金融服務",
+        "industry_zh": "泛亞太人壽保險",
+        "badge_zh": "金融服務 · 泛亞太人壽保險",
+        "summary_zh": "友邦保險 (AIA) 為泛亞太區領先獨立人壽保險集團，核心市場涵蓋香港、中國內地、泰國及東南亞多國。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 80.0,
+        "swing_low": 68.0,
+        "fib_618": 72.584,
+        "fib_382": 75.416,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -1.51
+      }
     }
   ],
   "warning_items": [
@@ -23028,7 +23428,23 @@
           "v": 7150959.0,
           "ma20": 23.7137
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "房地產與信託",
+        "industry_zh": "",
+        "badge_zh": "房地產與信託",
+        "summary_zh": "VICI Properties Inc. 屬「房地產與信託」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 25.2346,
+        "swing_low": 21.9932,
+        "fib_618": 23.2314,
+        "fib_382": 23.9964,
+        "role_zh": "關鍵位",
+        "role_en": "KEY",
+        "dist_pct": 0.01
+      }
     },
     {
       "symbol": "INVH",
@@ -23946,7 +24362,23 @@
           "v": 5019103.0,
           "ma20": 27.149
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "房地產與信託",
+        "industry_zh": "",
+        "badge_zh": "房地產與信託",
+        "summary_zh": "Invitation Homes Inc. 屬「房地產與信託」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 28.0574,
+        "swing_low": 25.4563,
+        "fib_618": 26.4499,
+        "fib_382": 27.0638,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -1.78
+      }
     },
     {
       "symbol": "TDY",
@@ -24854,7 +25286,23 @@
           "v": 164613.0,
           "ma20": 661.347
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "感測器、成像與航太電子",
+        "badge_zh": "科技 · 感測器、成像與航太電子",
+        "summary_zh": "Teledyne 生產高精度數碼紅外線成像、環境監測儀器、無人機感測及航太國防電子系統。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 687.45,
+        "swing_low": 589.17,
+        "fib_618": 626.713,
+        "fib_382": 649.907,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -4.09
+      }
     },
     {
       "symbol": "VMRK",
@@ -25736,7 +26184,23 @@
           "v": 3101940.0,
           "ma20": 66.5125
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "房地產與信託",
+        "industry_zh": "",
+        "badge_zh": "房地產與信託",
+        "summary_zh": "Vivmark Residential 屬「房地產與信託」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 68.79,
+        "swing_low": 58.64,
+        "fib_618": 62.5173,
+        "fib_382": 64.9127,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -5.39
+      }
     },
     {
       "symbol": "BSX",
@@ -26607,7 +27071,23 @@
           "v": 8296727.0,
           "ma20": 45.2005
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "醫療保健",
+        "industry_zh": "",
+        "badge_zh": "醫療保健",
+        "summary_zh": "Boston Scientific Corporation 屬「醫療保健」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 47.21,
+        "swing_low": 39.57,
+        "fib_618": 42.4885,
+        "fib_382": 44.2915,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -7.43
+      }
     },
     {
       "symbol": "2015.HK",
@@ -27480,7 +27960,23 @@
           "v": 3961820.0,
           "ma20": 45.608
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "增程式與純電新能源車",
+        "badge_zh": "非必需消費 · 增程式與純電新能源車",
+        "summary_zh": "理想汽車為中國高端家庭新能源汽車製造商，主打增程式電動 SUV（L 系列）與純電 MPV 及智能駕駛技術。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 50.5,
+        "swing_low": 40.08,
+        "fib_618": 46.5196,
+        "fib_382": 44.0604,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -4.08
+      }
     },
     {
       "symbol": "PLD",
@@ -28390,7 +28886,23 @@
           "v": 3042060.0,
           "ma20": 128.1496
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "房地產與信託",
+        "industry_zh": "",
+        "badge_zh": "房地產與信託",
+        "summary_zh": "Prologis, Inc. 屬「房地產與信託」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 135.1635,
+        "swing_low": 121.1524,
+        "fib_618": 129.8113,
+        "fib_382": 126.5046,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 1.54
+      }
     },
     {
       "symbol": "NKE",
@@ -29271,7 +29783,23 @@
           "v": 21487110.0,
           "ma20": 33.694
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "全球運動鞋服龍頭",
+        "badge_zh": "非必需消費 · 全球運動鞋服龍頭",
+        "summary_zh": "耐克 (Nike) 為全球最大運動鞋、運動服裝及運動裝備品牌，主力涵蓋 Nike、Jordan 及 Converse 全球零售與批發。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 40.6354,
+        "swing_low": 31.33,
+        "fib_618": 37.0807,
+        "fib_382": 34.8847,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 14.31
+      }
     },
     {
       "symbol": "EVRG",
@@ -30150,7 +30678,23 @@
           "v": 1307683.0,
           "ma20": 83.759
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "公用事業",
+        "industry_zh": "",
+        "badge_zh": "公用事業",
+        "summary_zh": "Evergy, Inc. 屬「公用事業」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 89.08,
+        "swing_low": 76.8619,
+        "fib_618": 81.5292,
+        "fib_382": 84.4127,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -1.26
+      }
     },
     {
       "symbol": "9618.HK",
@@ -31029,7 +31573,23 @@
           "v": 4380771.0,
           "ma20": 104.5825
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "自營電商與供應鏈",
+        "badge_zh": "非必需消費 · 自營電商與供應鏈",
+        "summary_zh": "京東集團為中國最大自營式零售電商平台，主打 3C 數碼、家電及日用百貨自營零售與高效物流配送。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 114.9,
+        "swing_low": 95.25,
+        "fib_618": 107.3937,
+        "fib_382": 102.7563,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 2.09
+      }
     },
     {
       "symbol": "1378.HK",
@@ -31913,7 +32473,23 @@
           "v": 21049717.0,
           "ma20": 16.973
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "原材料與礦業",
+        "industry_zh": "鋁業與電解鋁生產",
+        "badge_zh": "原材料與礦業 · 鋁業與電解鋁生產",
+        "summary_zh": "中國宏橋為全球領先大型鋁產品製造商，擁有從鋁土礦、氧化鋁、自備電廠到電解鋁的一體化產業鏈。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 21.56,
+        "swing_low": 15.98,
+        "fib_618": 19.4284,
+        "fib_382": 18.1116,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 15.65
+      }
     },
     {
       "symbol": "2313.HK",
@@ -32786,7 +33362,23 @@
           "v": 2460265.0,
           "ma20": 43.251
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "運動針織服裝代工",
+        "badge_zh": "非必需消費 · 運動針織服裝代工",
+        "summary_zh": "申洲國際為全球最大縱向一體化針織服裝代工龍頭，為 Nike、Adidas、Uniqlo、Puma 生產運動及休閒服裝。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 45.44,
+        "swing_low": 33.14,
+        "fib_618": 37.8386,
+        "fib_382": 40.7414,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -15.35
+      }
     },
     {
       "symbol": "0020.HK",
@@ -33653,7 +34245,23 @@
           "v": 218093010.0,
           "ma20": 0.9885
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "人工智能軟件",
+        "badge_zh": "科技 · 人工智能軟件",
+        "summary_zh": "商湯集團為中國領先的人工智能軟件公司，專注生成式 AI 大模型、算力基礎設施及智能汽車視覺方案。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 1.24,
+        "swing_low": 0.905,
+        "fib_618": 1.112,
+        "fib_382": 1.033,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 18.93
+      }
     },
     {
       "symbol": "2382.HK",
@@ -34524,7 +35132,23 @@
           "v": 5487047.0,
           "ma20": 65.265
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "光學鏡頭與車載光學",
+        "badge_zh": "科技 · 光學鏡頭與車載光學",
+        "summary_zh": "舜宇光學科技為全球領先光學零件製造商，主力生產手機攝像模組、車載鏡頭及 XR 光學顯示部件。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 69.95,
+        "swing_low": 56.6,
+        "fib_618": 61.6997,
+        "fib_382": 64.8503,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -10.52
+      }
     },
     {
       "symbol": "2057.HK",
@@ -35432,7 +36056,23 @@
           "v": 938668.0,
           "ma20": 162.59
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "快遞與綜合物流",
+        "badge_zh": "工業與基建 · 快遞與綜合物流",
+        "summary_zh": "中通快遞為中國市佔率領先的加盟制快遞物流企業，核心業務為全國電商包裹分揀、幹線運輸及末端配送。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 168.0,
+        "swing_low": 149.0,
+        "fib_618": 156.258,
+        "fib_382": 160.742,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -6.09
+      }
     },
     {
       "symbol": "6690.HK",
@@ -36313,7 +36953,23 @@
           "v": 9682444.0,
           "ma20": 22.092
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "智能家電製造",
+        "badge_zh": "非必需消費 · 智能家電製造",
+        "summary_zh": "海爾智家為全球領先大家電製造商，主營雪櫃、洗衣機、空調及廚電，旗下涵蓋海爾、卡薩帝及美國 GE Appliances。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 22.8,
+        "swing_low": 18.4,
+        "fib_618": 20.0808,
+        "fib_382": 21.1192,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -10.19
+      }
     }
   ],
   "blocked_items": [
@@ -37227,7 +37883,23 @@
           "v": 851977.0,
           "ma20": 240.7685
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "線上旅遊預訂平台",
+        "badge_zh": "非必需消費 · 線上旅遊預訂平台",
+        "summary_zh": "Expedia 營運 Expedia、Hotels.com 及 Vrbo 等線上旅遊與民宿預訂平台，核心業務集中於歐美旅遊市場。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 325.7557,
+        "swing_low": 222.65,
+        "fib_618": 286.3693,
+        "fib_382": 262.0364,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 27.26
+      }
     },
     {
       "symbol": "INCY",
@@ -38110,7 +38782,23 @@
           "v": 681518.0,
           "ma20": 116.676
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "醫療保健",
+        "industry_zh": "腫瘤與自體免疫生物製藥",
+        "badge_zh": "醫療保健 · 腫瘤與自體免疫生物製藥",
+        "summary_zh": "Incyte 為專注血液腫瘤與皮膚自體免疫疾病的生物製藥公司，主力藥品包括骨髓纖維化藥物 Jakafi。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 125.41,
+        "swing_low": 107.78,
+        "fib_618": 114.5147,
+        "fib_382": 118.6753,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 1.57
+      }
     },
     {
       "symbol": "MPC",
@@ -38993,7 +39681,23 @@
           "v": 1196479.0,
           "ma20": 362.34
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "能源",
+        "industry_zh": "石油煉化與油氣管輸",
+        "badge_zh": "能源 · 石油煉化與油氣管輸",
+        "summary_zh": "馬拉松石油 (Marathon Petroleum) 為美國最大煉油營運商之一，業務涵蓋成品油煉化、中游管道儲運及加油站供應。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 492.6065,
+        "swing_low": 329.01,
+        "fib_618": 430.1126,
+        "fib_382": 391.5039,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 13.45
+      }
     },
     {
       "symbol": "BF-B",
@@ -39884,7 +40588,23 @@
           "v": 1973780.0,
           "ma20": 28.1277
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "必需消費",
+        "industry_zh": "烈酒與威士忌製造",
+        "badge_zh": "必需消費 · 烈酒與威士忌製造",
+        "summary_zh": "百富門 (Brown-Forman) 為美國知名烈酒公司，旗下核心品牌包括 Jack Daniel's 威士忌及龍舌蘭酒類產品。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 31.3948,
+        "swing_low": 25.4909,
+        "fib_618": 27.7462,
+        "fib_382": 29.1395,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 2.84
+      }
     },
     {
       "symbol": "FDS",
@@ -40759,7 +41479,23 @@
           "v": 363414.0,
           "ma20": 311.7365
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "金融服務",
+        "industry_zh": "金融數據與投資分析軟件",
+        "badge_zh": "金融服務 · 金融數據與投資分析軟件",
+        "summary_zh": "FactSet 為全球機構投資者、對沖基金及投行提供財經數據庫、投資組合風險分析及行情終端軟件（訂閱制高黏性）。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 346.7507,
+        "swing_low": 257.572,
+        "fib_618": 291.6383,
+        "fib_382": 312.6844,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -5.96
+      }
     },
     {
       "symbol": "CRH",
@@ -41634,7 +42370,23 @@
           "v": 2301006.0,
           "ma20": 89.039
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "原材料與建材",
+        "industry_zh": "建築材料龍頭",
+        "badge_zh": "原材料與建材 · 建築材料龍頭",
+        "summary_zh": "CRH 為北美及歐洲領先建築材料供應商，主力生產水泥、骨料、瀝青及道路基建預製建材。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 99.754,
+        "swing_low": 78.2935,
+        "fib_618": 86.4914,
+        "fib_382": 91.5561,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 1.43
+      }
     },
     {
       "symbol": "NCLH",
@@ -42509,7 +43261,23 @@
           "v": 17652763.0,
           "ma20": 18.387
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "非必需消費",
+        "industry_zh": "",
+        "badge_zh": "非必需消費",
+        "summary_zh": "Norwegian Cruise Line Holdings 屬「非必需消費」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 19.65,
+        "swing_low": 14.34,
+        "fib_618": 16.3684,
+        "fib_382": 17.6216,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -4.05
+      }
     },
     {
       "symbol": "J",
@@ -43384,7 +44152,23 @@
           "v": 439214.0,
           "ma20": 147.5555
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "工業與基建",
+        "industry_zh": "",
+        "badge_zh": "工業與基建",
+        "summary_zh": "Jacobs Solutions 屬「工業與基建」行業板塊，核心經營相關產品研發、生產或服務業務。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 161.6161,
+        "swing_low": 134.3209,
+        "fib_618": 144.7477,
+        "fib_382": 151.1893,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 1.43
+      }
     },
     {
       "symbol": "0001.HK",
@@ -44267,7 +45051,23 @@
           "v": 3929817.0,
           "ma20": 64.4
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "綜合企業",
+        "industry_zh": "跨國基建與零售",
+        "badge_zh": "綜合企業 · 跨國基建與零售",
+        "summary_zh": "長和集團為跨國綜合企業，核心業務涵蓋全球港口、屈臣氏零售、歐洲基建能源及電訊營運。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 72.35,
+        "swing_low": 61.25,
+        "fib_618": 68.1098,
+        "fib_382": 65.4902,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 5.43
+      }
     },
     {
       "symbol": "1099.HK",
@@ -45118,7 +45918,23 @@
           "v": 2516218.0,
           "ma20": 17.632
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "醫療保健",
+        "industry_zh": "醫藥分銷與零售藥房",
+        "badge_zh": "醫療保健 · 醫藥分銷與零售藥房",
+        "summary_zh": "國藥控股為中國最大醫藥及醫療器械分銷龍頭，擁有覆蓋全國的醫院配送網絡及國大藥房零售連鎖。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 18.26,
+        "swing_low": 14.55,
+        "fib_618": 15.9672,
+        "fib_382": 16.8428,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -11.05
+      }
     },
     {
       "symbol": "3690.HK",
@@ -45993,7 +46809,23 @@
           "v": 20202600.0,
           "ma20": 68.7225
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "科技",
+        "industry_zh": "本地生活與外賣平台",
+        "badge_zh": "科技 · 本地生活與外賣平台",
+        "summary_zh": "美團為中國領先本地生活服務平台，核心業務包括餐飲外賣、即時零售閃購、到店酒店旅遊及海外 Keeta 業務。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 83.0,
+        "swing_low": 61.05,
+        "fib_618": 74.6151,
+        "fib_382": 69.4349,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 6.52
+      }
     },
     {
       "symbol": "0288.HK",
@@ -46897,7 +47729,23 @@
           "v": 18502166.0,
           "ma20": 6.7537
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "必需消費",
+        "industry_zh": "肉製品與生豬養殖",
+        "badge_zh": "必需消費 · 肉製品與生豬養殖",
+        "summary_zh": "萬洲國際為全球最大豬肉食品企業，旗下擁有中國雙匯及美國史密斯菲爾德，主營肉製品加工與生鮮豬肉。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 7.21,
+        "swing_low": 6.02,
+        "fib_618": 6.4746,
+        "fib_382": 6.7554,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -8.55
+      }
     },
     {
       "symbol": "0386.HK",
@@ -47748,7 +48596,23 @@
           "v": 67498401.0,
           "ma20": 4.5323
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "能源",
+        "industry_zh": "石油煉化與化工",
+        "badge_zh": "能源 · 石油煉化與化工",
+        "summary_zh": "中國石油化工（中石化）為中國最大成品油煉化及加油站零售商，業務涵蓋油氣開採、煉油與化工產品。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 4.935,
+        "swing_low": 4.315,
+        "fib_618": 4.6982,
+        "fib_382": 4.5518,
+        "role_zh": "支持",
+        "role_en": "SUP",
+        "dist_pct": -1.2
+      }
     },
     {
       "symbol": "2899.HK",
@@ -48623,7 +49487,23 @@
           "v": 111319889.0,
           "ma20": 24.977
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "原材料與礦業",
+        "industry_zh": "銅金礦產開採",
+        "badge_zh": "原材料與礦業 · 銅金礦產開採",
+        "summary_zh": "紫金礦業為全球領先跨國金屬礦業巨頭，核心資源涵蓋銅礦、金礦、鋅礦及新能源鋰鹽開採冶煉。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 33.9,
+        "swing_low": 22.3,
+        "fib_618": 29.4688,
+        "fib_382": 26.7312,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 11.37
+      }
     },
     {
       "symbol": "0016.HK",
@@ -49527,7 +50407,23 @@
           "v": 1971079.0,
           "ma20": 106.565
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "房地產",
+        "industry_zh": "地產發展與收租",
+        "badge_zh": "房地產 · 地產發展與收租",
+        "summary_zh": "新鴻基地產為香港最大地產發展商之一，主力開發優質住宅及營運大型商場、甲級寫字樓與酒店。"
+      },
+      "fib": {
+        "wave_dir": "up",
+        "swing_high": 116.6151,
+        "swing_low": 100.8194,
+        "fib_618": 106.8534,
+        "fib_382": 110.5811,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 0.81
+      }
     },
     {
       "symbol": "1109.HK",
@@ -50394,7 +51290,23 @@
           "v": 11398181.0,
           "ma20": 27.041
         }
-      ]
+      ],
+      "profile": {
+        "sector_zh": "房地產",
+        "industry_zh": "內地地產與萬象城商場",
+        "badge_zh": "房地產 · 內地地產與萬象城商場",
+        "summary_zh": "華潤置地為央企龍頭地產商，業務結合核心城市住宅開發及高毛利的萬象城高端購物中心營運。"
+      },
+      "fib": {
+        "wave_dir": "down",
+        "swing_high": 32.74,
+        "swing_low": 25.02,
+        "fib_618": 29.791,
+        "fib_382": 27.969,
+        "role_zh": "阻力",
+        "role_en": "RES",
+        "dist_pct": 12.25
+      }
     }
   ]
 }

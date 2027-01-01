@@ -1015,6 +1015,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 64.09
+      },
+      "grade": "S",
+      "grade_info": {
+        "code": "S",
+        "label_zh": "S級",
+        "emoji": "🥇",
+        "color_int": 16096779,
+        "color_hex": "#f59e0b",
+        "rank": 1
       }
     },
     {
@@ -1918,6 +1927,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -3.54
+      },
+      "grade": "S",
+      "grade_info": {
+        "code": "S",
+        "label_zh": "S級",
+        "emoji": "🥇",
+        "color_int": 16096779,
+        "color_hex": "#f59e0b",
+        "rank": 1
       }
     },
     {
@@ -2821,6 +2839,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 16.54
+      },
+      "grade": "S",
+      "grade_info": {
+        "code": "S",
+        "label_zh": "S級",
+        "emoji": "🥇",
+        "color_int": 16096779,
+        "color_hex": "#f59e0b",
+        "rank": 1
       }
     },
     {
@@ -3770,7 +3797,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 22.5346
         }
-      ]
+      ],
+      "grade": "A",
+      "grade_info": {
+        "code": "A",
+        "label_zh": "A級",
+        "emoji": "🟢",
+        "color_int": 1096065,
+        "color_hex": "#10b981",
+        "rank": 2
+      }
     },
     {
       "symbol": "0066.HK",
@@ -4709,7 +4745,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 30.967
         }
-      ]
+      ],
+      "grade": "A",
+      "grade_info": {
+        "code": "A",
+        "label_zh": "A級",
+        "emoji": "🟢",
+        "color_int": 1096065,
+        "color_hex": "#10b981",
+        "rank": 2
+      }
     },
     {
       "symbol": "0836.HK",
@@ -5619,7 +5664,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 19.8125
         }
-      ]
+      ],
+      "grade": "A",
+      "grade_info": {
+        "code": "A",
+        "label_zh": "A級",
+        "emoji": "🟢",
+        "color_int": 1096065,
+        "color_hex": "#10b981",
+        "rank": 2
+      }
     },
     {
       "symbol": "1398.HK",
@@ -6508,7 +6562,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 7.7335
         }
-      ]
+      ],
+      "grade": "A",
+      "grade_info": {
+        "code": "A",
+        "label_zh": "A級",
+        "emoji": "🟢",
+        "color_int": 1096065,
+        "color_hex": "#10b981",
+        "rank": 2
+      }
     },
     {
       "symbol": "0939.HK",
@@ -7397,7 +7460,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 10.082
         }
-      ]
+      ],
+      "grade": "A",
+      "grade_info": {
+        "code": "A",
+        "label_zh": "A級",
+        "emoji": "🟢",
+        "color_int": 1096065,
+        "color_hex": "#10b981",
+        "rank": 2
+      }
     },
     {
       "symbol": "0322.HK",
@@ -8284,7 +8356,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 13.532
         }
-      ]
+      ],
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
+      }
     },
     {
       "symbol": "D",
@@ -9208,6 +9289,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -3.61
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -10124,6 +10214,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -11.77
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -11005,6 +11104,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -8.23
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -11876,6 +11984,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 4.69
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -12788,7 +12905,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 9.2042
         }
-      ]
+      ],
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
+      }
     },
     {
       "symbol": "CSX",
@@ -13659,6 +13785,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -1.07
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -14561,6 +14696,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -3.89
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -15471,7 +15615,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 64.3925
         }
-      ]
+      ],
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
+      }
     },
     {
       "symbol": "VRSN",
@@ -16353,6 +16506,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -12.0
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -17271,6 +17433,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 11.6
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -18152,6 +18323,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -2.68
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -19052,6 +19232,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 21.99
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -19944,6 +20133,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 10.6
+      },
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
       }
     },
     {
@@ -20831,6 +21029,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -5.14
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -21717,7 +21924,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 71.5575
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "2628.HK",
@@ -22605,7 +22821,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 22.646
         }
-      ]
+      ],
+      "grade": "B",
+      "grade_info": {
+        "code": "B",
+        "label_zh": "B級",
+        "emoji": "🔵",
+        "color_int": 3718648,
+        "color_hex": "#38bdf8",
+        "rank": 3
+      }
     }
   ],
   "warning_items": [
@@ -23486,6 +23711,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "關鍵位",
         "role_en": "KEY",
         "dist_pct": 0.01
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -24420,6 +24654,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -1.78
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -25344,6 +25587,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -4.09
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -26242,6 +26494,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -5.39
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -27129,6 +27390,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -7.43
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -28025,7 +28295,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 45.605
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "PLD",
@@ -28951,6 +29230,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 1.54
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -29848,6 +30136,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 14.31
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -30743,6 +31040,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -1.26
+      },
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
       }
     },
     {
@@ -31645,7 +31951,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 104.5525
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "6690.HK",
@@ -32549,7 +32864,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 22.089
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "1378.HK",
@@ -33448,7 +33772,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 16.9715
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "6618.HK",
@@ -34350,7 +34683,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 36.047
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "0020.HK",
@@ -35240,7 +35582,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 0.9885
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "2057.HK",
@@ -36171,7 +36522,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 162.58
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     },
     {
       "symbol": "2313.HK",
@@ -37067,7 +37427,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 43.251
         }
-      ]
+      ],
+      "grade": "E",
+      "grade_info": {
+        "code": "E",
+        "label_zh": "E級",
+        "emoji": "🔴",
+        "color_int": 15680580,
+        "color_hex": "#ef4444",
+        "rank": 6
+      }
     }
   ],
   "blocked_items": [
@@ -37997,6 +38366,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 27.26
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -38896,6 +39274,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 1.57
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -39795,6 +40182,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 13.45
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -40702,6 +41098,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 2.84
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -41593,6 +41998,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -5.96
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -42484,6 +42898,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 1.43
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -43375,6 +43798,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "支持",
         "role_en": "SUP",
         "dist_pct": -4.05
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -44266,6 +44698,15 @@ window.STOCK_RADAR_DATA = {
         "role_zh": "阻力",
         "role_en": "RES",
         "dist_pct": 1.43
+      },
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
       }
     },
     {
@@ -45157,7 +45598,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 68.715
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "0288.HK",
@@ -46062,7 +46512,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 6.753
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "0386.HK",
@@ -46929,7 +47388,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 4.5318
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "3692.HK",
@@ -47834,7 +48302,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 34.87
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "1797.HK",
@@ -48709,7 +49186,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 26.998
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "6862.HK",
@@ -49637,7 +50123,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 10.1765
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "9961.HK",
@@ -50504,7 +50999,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 332.84
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     },
     {
       "symbol": "0669.HK",
@@ -51371,7 +51875,16 @@ window.STOCK_RADAR_DATA = {
           "v": 0,
           "ma20": 137.62
         }
-      ]
+      ],
+      "grade": "D",
+      "grade_info": {
+        "code": "D",
+        "label_zh": "D級",
+        "emoji": "🟠",
+        "color_int": 16486972,
+        "color_hex": "#fb923c",
+        "rank": 5
+      }
     }
   ]
 };

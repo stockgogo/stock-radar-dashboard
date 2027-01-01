@@ -91,6 +91,17 @@
       display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
       padding: 2px 8px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); color: var(--fg);
     }
+    .grade-pill {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2);
+    }
+    .grade-SS {
+      color: #facc15; border-color: #eab308; background: rgba(234, 179, 8, 0.16);
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.25);
+    }
+    html[data-theme="light"] .grade-SS {
+      color: #a16207; border-color: #ca8a04; background: rgba(250, 204, 21, 0.22);
+    }
     .score-pill {
       display: inline-flex; align-items: baseline; gap: 2px; padding: 4px 9px;
       background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; font-variant-numeric: tabular-nums;
@@ -155,6 +166,7 @@
           <input type="search" id="search-input" class="input" placeholder="搜尋代號或名稱…" style="width:140px;" />
           <select id="sort-select" class="select">
             <option value="score">排序：綜合評分</option>
+            <option value="grade">排序：評級 (SS→E)</option>
             <option value="rr">排序：中線 R:R</option>
             <option value="target">排序：目標空間 %</option>
           </select>
@@ -218,7 +230,30 @@
         if (Math.abs(val) >= 1e4) return (val / 1e4).toFixed(1) + " 萬 " + cur;
         return val.toLocaleString() + " " + cur;
       }
-      function tierColor(tier) {
+      const GRADE_FALLBACK = {
+        SS: { code: "SS", label_zh: "SS級", emoji: "👑", color_hex: "#eab308", rank: 0 },
+        S:  { code: "S",  label_zh: "S級",  emoji: "🥇", color_hex: "#f59e0b", rank: 1 },
+        A:  { code: "A",  label_zh: "A級",  emoji: "🟢", color_hex: "#10b981", rank: 2 },
+        B:  { code: "B",  label_zh: "B級",  emoji: "🔵", color_hex: "#38bdf8", rank: 3 },
+        C:  { code: "C",  label_zh: "C級",  emoji: "⚪", color_hex: "#94a3b8", rank: 4 },
+        D:  { code: "D",  label_zh: "D級",  emoji: "🟠", color_hex: "#fb923c", rank: 5 },
+        E:  { code: "E",  label_zh: "E級",  emoji: "🔴", color_hex: "#ef4444", rank: 6 }
+      };
+      function gradeMeta(s) {
+        if (s && s.grade_info && s.grade_info.code) return s.grade_info;
+        const code = (s && s.grade) ? String(s.grade) : "";
+        if (GRADE_FALLBACK[code]) return GRADE_FALLBACK[code];
+        return GRADE_FALLBACK["C"];
+      }
+      function gradeBadgeHTML(s) {
+        const g = gradeMeta(s);
+        if (g.code === "SS") {
+          return `<span class="grade-pill grade-SS">${esc(g.emoji)} ${esc(g.label_zh)}</span>`;
+        }
+        return `<span class="grade-pill" style="color:${esc(g.color_hex)};border-color:${esc(g.color_hex)};">${esc(g.emoji)} ${esc(g.label_zh)}</span>`;
+      }
+      function tierColor(tier, gradeCode) {
+        if (gradeCode === "SS") return "#eab308";
         if (tier === "TOP_HIGHLIGHT") return "var(--warning)";
         if (tier === "CONFIRMED") return "var(--success)";
         if (tier === "PRE_ALERT") return "var(--primary)";
@@ -386,6 +421,10 @@
           }
           return true;
         }).sort((a, b) => {
+          if (state.sort === "grade") {
+            const dr = gradeMeta(a).rank - gradeMeta(b).rank;
+            return dr !== 0 ? dr : ((b.score || 0) - (a.score || 0));
+          }
           if (state.sort === "rr") return ((b.levels || {}).rr_ratio || 0) - ((a.levels || {}).rr_ratio || 0);
           if (state.sort === "target") return ((b.levels || {}).t2_pct || 0) - ((a.levels || {}).t2_pct || 0);
           return (b.score || 0) - (a.score || 0);
@@ -433,6 +472,7 @@
         box.innerHTML = items.map(s => {
           const lv = s.levels || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
           const rr = lv.rr_ratio;
+          const g = gradeMeta(s);
           const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
           const rrCol = isWarn ? "var(--error)" : ((rr >= 3) ? "var(--warning)" : ((rr >= 2) ? "var(--success)" : "var(--error)"));
           const btTxt = bt.samples > 0 ? `勝率 ${Math.round(bt.structural_win_rate_pct || 0)}% / ${(bt.avg_r >= 0 ? "+" : "")}${Number(bt.avg_r || 0).toFixed(2)}R (n=${bt.samples})` : "樣本不足";
@@ -443,11 +483,12 @@
             ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚡ 業績前異動</span>`
             : (ew.is_upcoming ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚠️ ${ew.days_to_earnings}日放榜</span>` : "");
           return `
-            <button type="button" class="stock-card" data-symbol="${esc(s.symbol)}" style="border-left-color:${tierColor(s.highlight_tier)};">
+            <button type="button" class="stock-card" data-symbol="${esc(s.symbol)}" style="border-left-color:${tierColor(s.highlight_tier, g.code)};">
               <div class="row" style="align-items:flex-start;">
                 <div style="min-width:0;">
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <strong style="font-size:15px;">${esc(s.symbol)}</strong>
+                    ${gradeBadgeHTML(s)}
                     <span class="muted">${esc(s.name)}</span>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
@@ -530,6 +571,7 @@
           <div class="card" style="display:flex;flex-direction:column;gap:6px;">
             <div class="row">
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${gradeBadgeHTML(s)}
                 ${isWarn ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🔴 見頂／轉弱警報</span>` : `<span class="badge" style="color:var(--success);border-color:var(--success);">🟢 看多觀察</span>`}
                 ${(s.patterns || []).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`}
               </div>

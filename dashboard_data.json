@@ -214,17 +214,17 @@
         "cmf_20": 0.1789,
         "net_flow_5d": -1482196320.99,
         "net_flow_20d": 8687579952.98,
-        "net_flow_5d_zh": "-14.82億USD",
-        "net_flow_20d_zh": "+86.88億USD",
+        "net_flow_5d_zh": "流出 -14.82億USD",
+        "net_flow_20d_zh": "流入 +86.88億USD",
         "net_flow_ratio_5d_pct": -21.1,
         "net_flow_ratio_20d_pct": 20.3,
         "up_down_vol_ratio_5d": 0.32,
         "up_down_vol_ratio_20d": 0.57,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "STRONG_INFLOW",
-        "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 -14.82億USD (-21%) · CMF +0.18"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +86.88億USD · 5日 流出 -14.82億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-27",
@@ -1118,8 +1118,8 @@
         "cmf_20": -0.0874,
         "net_flow_5d": -140366259.19,
         "net_flow_20d": -603306344.36,
-        "net_flow_5d_zh": "-1.40億USD",
-        "net_flow_20d_zh": "-6.03億USD",
+        "net_flow_5d_zh": "流出 -1.40億USD",
+        "net_flow_20d_zh": "流出 -6.03億USD",
         "net_flow_ratio_5d_pct": -12.1,
         "net_flow_ratio_20d_pct": -8.6,
         "up_down_vol_ratio_5d": 0.51,
@@ -1128,7 +1128,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -1.40億USD (-12%) · CMF -0.09"
+        "summary_zh": "主力淨流出｜20日 流出 -6.03億USD · 5日 流出 -1.40億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-02",
@@ -2030,8 +2030,8 @@
         "cmf_20": -0.0662,
         "net_flow_5d": -480849617.96,
         "net_flow_20d": -633598456.01,
-        "net_flow_5d_zh": "-4.81億USD",
-        "net_flow_20d_zh": "-6.34億USD",
+        "net_flow_5d_zh": "流出 -4.81億USD",
+        "net_flow_20d_zh": "流出 -6.34億USD",
         "net_flow_ratio_5d_pct": -32.8,
         "net_flow_ratio_20d_pct": -6.2,
         "up_down_vol_ratio_5d": 0.0,
@@ -2040,7 +2040,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -4.81億USD (-33%) · CMF -0.07"
+        "summary_zh": "主力淨流出｜20日 流出 -6.34億USD · 5日 流出 -4.81億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-28",
@@ -2948,17 +2948,17 @@
         "cmf_20": 0.1585,
         "net_flow_5d": -6178131023.8,
         "net_flow_20d": 33487169493.65,
-        "net_flow_5d_zh": "-61.78億HKD",
-        "net_flow_20d_zh": "+334.87億HKD",
+        "net_flow_5d_zh": "流出 -61.78億HKD",
+        "net_flow_20d_zh": "流入 +334.87億HKD",
         "net_flow_ratio_5d_pct": -20.3,
         "net_flow_ratio_20d_pct": 15.8,
         "up_down_vol_ratio_5d": 2.75,
         "up_down_vol_ratio_20d": 0.75,
         "obv_trend": "NEUTRAL",
         "obv_trend_zh": "OBV 橫行平衡",
-        "flow_status": "STRONG_INFLOW",
-        "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 -61.78億HKD (-20%) · CMF +0.16"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +334.87億HKD · 5日 流出 -61.78億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -3906,8 +3906,8 @@
         "cmf_20": -0.102,
         "net_flow_5d": -72831578.19,
         "net_flow_20d": -274422459.07,
-        "net_flow_5d_zh": "-7283萬HKD",
-        "net_flow_20d_zh": "-2.74億HKD",
+        "net_flow_5d_zh": "流出 -7283萬HKD",
+        "net_flow_20d_zh": "流出 -2.74億HKD",
         "net_flow_ratio_5d_pct": -24.1,
         "net_flow_ratio_20d_pct": -10.2,
         "up_down_vol_ratio_5d": 1.13,
@@ -3916,7 +3916,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -7283萬HKD (-24%) · CMF -0.10"
+        "summary_zh": "主力淨流出｜20日 流出 -2.74億HKD · 5日 流出 -7283萬HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-11",
@@ -4854,8 +4854,8 @@
         "cmf_20": 0.086,
         "net_flow_5d": 207488187.77,
         "net_flow_20d": 268069116.78,
-        "net_flow_5d_zh": "+2.07億HKD",
-        "net_flow_20d_zh": "+2.68億HKD",
+        "net_flow_5d_zh": "流入 +2.07億HKD",
+        "net_flow_20d_zh": "流入 +2.68億HKD",
         "net_flow_ratio_5d_pct": 30.9,
         "net_flow_ratio_20d_pct": 8.9,
         "up_down_vol_ratio_5d": 3.05,
@@ -4864,7 +4864,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +2.07億HKD (+31%) · CMF +0.09"
+        "summary_zh": "主力淨流入｜20日 流入 +2.68億HKD · 5日 流入 +2.07億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-18",
@@ -5773,8 +5773,8 @@
         "cmf_20": 0.2608,
         "net_flow_5d": 2734534813.65,
         "net_flow_20d": 6390951399.43,
-        "net_flow_5d_zh": "+27.35億HKD",
-        "net_flow_20d_zh": "+63.91億HKD",
+        "net_flow_5d_zh": "流入 +27.35億HKD",
+        "net_flow_20d_zh": "流入 +63.91億HKD",
         "net_flow_ratio_5d_pct": 55.7,
         "net_flow_ratio_20d_pct": 26.5,
         "up_down_vol_ratio_5d": 3.33,
@@ -5783,7 +5783,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +27.35億HKD (+56%) · CMF +0.26"
+        "summary_zh": "主力淨流入｜20日 流入 +63.91億HKD · 5日 流入 +27.35億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-16",
@@ -6671,8 +6671,8 @@
         "cmf_20": 0.184,
         "net_flow_5d": 2656501539.03,
         "net_flow_20d": 7990456933.15,
-        "net_flow_5d_zh": "+26.57億HKD",
-        "net_flow_20d_zh": "+79.90億HKD",
+        "net_flow_5d_zh": "流入 +26.57億HKD",
+        "net_flow_20d_zh": "流入 +79.90億HKD",
         "net_flow_ratio_5d_pct": 45.9,
         "net_flow_ratio_20d_pct": 18.7,
         "up_down_vol_ratio_5d": 2.88,
@@ -6681,7 +6681,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +26.57億HKD (+46%) · CMF +0.18"
+        "summary_zh": "主力淨流入｜20日 流入 +79.90億HKD · 5日 流入 +26.57億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-29",
@@ -7569,8 +7569,8 @@
         "cmf_20": 0.0903,
         "net_flow_5d": 194407633.19,
         "net_flow_20d": 262994124.02,
-        "net_flow_5d_zh": "+1.94億HKD",
-        "net_flow_20d_zh": "+2.63億HKD",
+        "net_flow_5d_zh": "流入 +1.94億HKD",
+        "net_flow_20d_zh": "流入 +2.63億HKD",
         "net_flow_ratio_5d_pct": 48.7,
         "net_flow_ratio_20d_pct": 9.3,
         "up_down_vol_ratio_5d": 3.0,
@@ -7579,7 +7579,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +1.94億HKD (+49%) · CMF +0.09"
+        "summary_zh": "主力淨流入｜20日 流入 +2.63億HKD · 5日 流入 +1.94億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-23",
@@ -8459,8 +8459,8 @@
         "cmf_20": -0.1461,
         "net_flow_5d": -104966791.96,
         "net_flow_20d": -941386502.31,
-        "net_flow_5d_zh": "-1.05億USD",
-        "net_flow_20d_zh": "-9.41億USD",
+        "net_flow_5d_zh": "流出 -1.05億USD",
+        "net_flow_20d_zh": "流出 -9.41億USD",
         "net_flow_ratio_5d_pct": -13.0,
         "net_flow_ratio_20d_pct": -14.5,
         "up_down_vol_ratio_5d": 0.48,
@@ -8469,7 +8469,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -1.05億USD (-13%) · CMF -0.15"
+        "summary_zh": "主力淨流出｜20日 流出 -9.41億USD · 5日 流出 -1.05億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-22",
@@ -9392,8 +9392,8 @@
         "cmf_20": 0.2142,
         "net_flow_5d": 250614609.17,
         "net_flow_20d": 2437639888.34,
-        "net_flow_5d_zh": "+2.51億USD",
-        "net_flow_20d_zh": "+24.38億USD",
+        "net_flow_5d_zh": "流入 +2.51億USD",
+        "net_flow_20d_zh": "流入 +24.38億USD",
         "net_flow_ratio_5d_pct": 13.0,
         "net_flow_ratio_20d_pct": 21.4,
         "up_down_vol_ratio_5d": 1.21,
@@ -9402,7 +9402,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +2.51億USD (+13%) · CMF +0.21"
+        "summary_zh": "主力淨流入｜20日 流入 +24.38億USD · 5日 流入 +2.51億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-26",
@@ -10317,8 +10317,8 @@
         "cmf_20": 0.05,
         "net_flow_5d": 441325532.19,
         "net_flow_20d": 604838105.33,
-        "net_flow_5d_zh": "+4.41億USD",
-        "net_flow_20d_zh": "+6.05億USD",
+        "net_flow_5d_zh": "流入 +4.41億USD",
+        "net_flow_20d_zh": "流入 +6.05億USD",
         "net_flow_ratio_5d_pct": 24.6,
         "net_flow_ratio_20d_pct": 5.3,
         "up_down_vol_ratio_5d": 1.63,
@@ -10327,7 +10327,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "INFLOW",
         "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +4.41億USD (+25%) · CMF +0.05"
+        "summary_zh": "偏多流入｜20日 流入 +6.05億USD · 5日 流入 +4.41億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-28",
@@ -11207,8 +11207,8 @@
         "cmf_20": 0.1805,
         "net_flow_5d": 5237210773.88,
         "net_flow_20d": 8009234631.93,
-        "net_flow_5d_zh": "+52.37億USD",
-        "net_flow_20d_zh": "+80.09億USD",
+        "net_flow_5d_zh": "流入 +52.37億USD",
+        "net_flow_20d_zh": "流入 +80.09億USD",
         "net_flow_ratio_5d_pct": 55.4,
         "net_flow_ratio_20d_pct": 18.5,
         "up_down_vol_ratio_5d": 4.26,
@@ -11217,7 +11217,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +52.37億USD (+55%) · CMF +0.18"
+        "summary_zh": "主力淨流入｜20日 流入 +80.09億USD · 5日 流入 +52.37億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-29",
@@ -12093,8 +12093,8 @@
         "cmf_20": 0.0057,
         "net_flow_5d": -135521168.39,
         "net_flow_20d": 16504079.9,
-        "net_flow_5d_zh": "-1.36億HKD",
-        "net_flow_20d_zh": "+1650萬HKD",
+        "net_flow_5d_zh": "流出 -1.36億HKD",
+        "net_flow_20d_zh": "流入 +1650萬HKD",
         "net_flow_ratio_5d_pct": -49.8,
         "net_flow_ratio_20d_pct": 0.8,
         "up_down_vol_ratio_5d": 0.0,
@@ -12103,7 +12103,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "OUTFLOW",
         "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -1.36億HKD (-50%) · CMF +0.01"
+        "summary_zh": "偏空流出｜20日 流入 +1650萬HKD · 5日 流出 -1.36億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-04",
@@ -13008,17 +13008,17 @@
         "cmf_20": -0.0896,
         "net_flow_5d": 151167817.02,
         "net_flow_20d": -887532926.54,
-        "net_flow_5d_zh": "+1.51億USD",
-        "net_flow_20d_zh": "-8.88億USD",
+        "net_flow_5d_zh": "流入 +1.51億USD",
+        "net_flow_20d_zh": "流出 -8.88億USD",
         "net_flow_ratio_5d_pct": 11.9,
         "net_flow_ratio_20d_pct": -9.2,
         "up_down_vol_ratio_5d": 1.22,
         "up_down_vol_ratio_20d": 0.81,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1.51億USD (+12%) · CMF -0.09"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -8.88億USD · 5日 流入 +1.51億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-28",
@@ -13888,17 +13888,17 @@
         "cmf_20": -0.1815,
         "net_flow_5d": 343661235.16,
         "net_flow_20d": -4231826425.81,
-        "net_flow_5d_zh": "+3.44億USD",
-        "net_flow_20d_zh": "-42.32億USD",
+        "net_flow_5d_zh": "流入 +3.44億USD",
+        "net_flow_20d_zh": "流出 -42.32億USD",
         "net_flow_ratio_5d_pct": 11.6,
         "net_flow_ratio_20d_pct": -18.1,
         "up_down_vol_ratio_5d": 0.62,
         "up_down_vol_ratio_20d": 0.62,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +3.44億USD (+12%) · CMF -0.18"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -42.32億USD · 5日 流入 +3.44億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -14805,17 +14805,17 @@
         "cmf_20": -0.0885,
         "net_flow_5d": 126949926.18,
         "net_flow_20d": -568439663.66,
-        "net_flow_5d_zh": "+1.27億HKD",
-        "net_flow_20d_zh": "-5.68億HKD",
+        "net_flow_5d_zh": "流入 +1.27億HKD",
+        "net_flow_20d_zh": "流出 -5.68億HKD",
         "net_flow_ratio_5d_pct": 20.9,
         "net_flow_ratio_20d_pct": -8.7,
         "up_down_vol_ratio_5d": 3.57,
         "up_down_vol_ratio_20d": 0.6,
         "obv_trend": "NEUTRAL",
         "obv_trend_zh": "OBV 橫行平衡",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1.27億HKD (+21%) · CMF -0.09"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -5.68億HKD · 5日 流入 +1.27億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-18",
@@ -15718,17 +15718,17 @@
         "cmf_20": -0.0218,
         "net_flow_5d": 304033870.69,
         "net_flow_20d": -80230228.24,
-        "net_flow_5d_zh": "+3.04億USD",
-        "net_flow_20d_zh": "-8023萬USD",
+        "net_flow_5d_zh": "流入 +3.04億USD",
+        "net_flow_20d_zh": "流出 -8023萬USD",
         "net_flow_ratio_5d_pct": 45.9,
         "net_flow_ratio_20d_pct": -1.6,
         "up_down_vol_ratio_5d": 3.84,
         "up_down_vol_ratio_20d": 2.07,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +3.04億USD (+46%) · CMF -0.02"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -8023萬USD · 5日 流入 +3.04億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-04",
@@ -16609,17 +16609,17 @@
         "cmf_20": 0.1213,
         "net_flow_5d": -663920396.2,
         "net_flow_20d": 4801346679.54,
-        "net_flow_5d_zh": "-6.64億USD",
-        "net_flow_20d_zh": "+48.01億USD",
+        "net_flow_5d_zh": "流出 -6.64億USD",
+        "net_flow_20d_zh": "流入 +48.01億USD",
         "net_flow_ratio_5d_pct": -11.8,
         "net_flow_ratio_20d_pct": 13.5,
         "up_down_vol_ratio_5d": 0.12,
         "up_down_vol_ratio_20d": 1.02,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "STRONG_INFLOW",
-        "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 -6.64億USD (-12%) · CMF +0.12"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +48.01億USD · 5日 流出 -6.64億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -17536,8 +17536,8 @@
         "cmf_20": -0.1207,
         "net_flow_5d": -221067480.93,
         "net_flow_20d": -4174582958.79,
-        "net_flow_5d_zh": "-2.21億USD",
-        "net_flow_20d_zh": "-41.75億USD",
+        "net_flow_5d_zh": "流出 -2.21億USD",
+        "net_flow_20d_zh": "流出 -41.75億USD",
         "net_flow_ratio_5d_pct": -4.3,
         "net_flow_ratio_20d_pct": -12.0,
         "up_down_vol_ratio_5d": 0.45,
@@ -17546,7 +17546,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -2.21億USD (-4%) · CMF -0.12"
+        "summary_zh": "主力淨流出｜20日 流出 -41.75億USD · 5日 流出 -2.21億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -18426,17 +18426,17 @@
         "cmf_20": 0.1433,
         "net_flow_5d": -419787538.8,
         "net_flow_20d": 2364490819.12,
-        "net_flow_5d_zh": "-4.20億USD",
-        "net_flow_20d_zh": "+23.64億USD",
+        "net_flow_5d_zh": "流出 -4.20億USD",
+        "net_flow_20d_zh": "流入 +23.64億USD",
         "net_flow_ratio_5d_pct": -19.9,
         "net_flow_ratio_20d_pct": 16.0,
         "up_down_vol_ratio_5d": 0.6,
         "up_down_vol_ratio_20d": 1.72,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "STRONG_INFLOW",
-        "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 -4.20億USD (-20%) · CMF +0.14"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +23.64億USD · 5日 流出 -4.20億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-02",
@@ -19335,17 +19335,17 @@
         "cmf_20": -0.1066,
         "net_flow_5d": 221418471.04,
         "net_flow_20d": -982474514.51,
-        "net_flow_5d_zh": "+2.21億USD",
-        "net_flow_20d_zh": "-9.82億USD",
+        "net_flow_5d_zh": "流入 +2.21億USD",
+        "net_flow_20d_zh": "流出 -9.82億USD",
         "net_flow_ratio_5d_pct": 14.6,
         "net_flow_ratio_20d_pct": -9.8,
         "up_down_vol_ratio_5d": 0.64,
         "up_down_vol_ratio_20d": 1.12,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +2.21億USD (+15%) · CMF -0.11"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -9.82億USD · 5日 流入 +2.21億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-04",
@@ -20236,8 +20236,8 @@
         "cmf_20": -0.1659,
         "net_flow_5d": -27394332.53,
         "net_flow_20d": -490391928.1,
-        "net_flow_5d_zh": "-2739萬USD",
-        "net_flow_20d_zh": "-4.90億USD",
+        "net_flow_5d_zh": "流出 -2739萬USD",
+        "net_flow_20d_zh": "流出 -4.90億USD",
         "net_flow_ratio_5d_pct": -7.6,
         "net_flow_ratio_20d_pct": -16.5,
         "up_down_vol_ratio_5d": 0.11,
@@ -20246,7 +20246,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -2739萬USD (-8%) · CMF -0.17"
+        "summary_zh": "主力淨流出｜20日 流出 -4.90億USD · 5日 流出 -2739萬USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-03",
@@ -21138,8 +21138,8 @@
         "cmf_20": -0.0772,
         "net_flow_5d": -51395008.62,
         "net_flow_20d": -160078418.4,
-        "net_flow_5d_zh": "-5140萬HKD",
-        "net_flow_20d_zh": "-1.60億HKD",
+        "net_flow_5d_zh": "流出 -5140萬HKD",
+        "net_flow_20d_zh": "流出 -1.60億HKD",
         "net_flow_ratio_5d_pct": -18.6,
         "net_flow_ratio_20d_pct": -7.2,
         "up_down_vol_ratio_5d": 2.66,
@@ -21148,7 +21148,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -5140萬HKD (-19%) · CMF -0.08"
+        "summary_zh": "主力淨流出｜20日 流出 -1.60億HKD · 5日 流出 -5140萬HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-17",
@@ -22033,8 +22033,8 @@
         "cmf_20": -0.0387,
         "net_flow_5d": 37218419.66,
         "net_flow_20d": -436813811.09,
-        "net_flow_5d_zh": "+3722萬HKD",
-        "net_flow_20d_zh": "-4.37億HKD",
+        "net_flow_5d_zh": "流入 +3722萬HKD",
+        "net_flow_20d_zh": "流出 -4.37億HKD",
         "net_flow_ratio_5d_pct": 2.3,
         "net_flow_ratio_20d_pct": -3.9,
         "up_down_vol_ratio_5d": 3.0,
@@ -22043,7 +22043,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "NEUTRAL",
         "flow_zh": "資金平衡",
-        "summary_zh": "資金平衡｜5日 +3722萬HKD (+2%) · CMF -0.04"
+        "summary_zh": "資金平衡｜20日 流出 -4.37億HKD · 5日 流入 +3722萬HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-24",
@@ -22926,8 +22926,8 @@
         "cmf_20": -0.2263,
         "net_flow_5d": -201188139.96,
         "net_flow_20d": -960542932.17,
-        "net_flow_5d_zh": "-2.01億USD",
-        "net_flow_20d_zh": "-9.61億USD",
+        "net_flow_5d_zh": "流出 -2.01億USD",
+        "net_flow_20d_zh": "流出 -9.61億USD",
         "net_flow_ratio_5d_pct": -26.5,
         "net_flow_ratio_20d_pct": -22.2,
         "up_down_vol_ratio_5d": 0.51,
@@ -22936,7 +22936,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -2.01億USD (-27%) · CMF -0.23"
+        "summary_zh": "主力淨流出｜20日 流出 -9.61億USD · 5日 流出 -2.01億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-24",
@@ -23814,8 +23814,8 @@
         "cmf_20": -0.2101,
         "net_flow_5d": -256232951.84,
         "net_flow_20d": -669946650.63,
-        "net_flow_5d_zh": "-2.56億USD",
-        "net_flow_20d_zh": "-6.70億USD",
+        "net_flow_5d_zh": "流出 -2.56億USD",
+        "net_flow_20d_zh": "流出 -6.70億USD",
         "net_flow_ratio_5d_pct": -53.0,
         "net_flow_ratio_20d_pct": -21.0,
         "up_down_vol_ratio_5d": 0.11,
@@ -23824,7 +23824,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -2.56億USD (-53%) · CMF -0.21"
+        "summary_zh": "主力淨流出｜20日 流出 -6.70億USD · 5日 流出 -2.56億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-17",
@@ -24757,8 +24757,8 @@
         "cmf_20": 0.015,
         "net_flow_5d": -83080596.44,
         "net_flow_20d": 67886707.49,
-        "net_flow_5d_zh": "-8308萬USD",
-        "net_flow_20d_zh": "+6789萬USD",
+        "net_flow_5d_zh": "流出 -8308萬USD",
+        "net_flow_20d_zh": "流入 +6789萬USD",
         "net_flow_ratio_5d_pct": -16.7,
         "net_flow_ratio_20d_pct": 2.0,
         "up_down_vol_ratio_5d": 0.21,
@@ -24767,7 +24767,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "OUTFLOW",
         "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -8308萬USD (-17%) · CMF +0.01"
+        "summary_zh": "偏空流出｜20日 流入 +6789萬USD · 5日 流出 -8308萬USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-20",
@@ -25690,8 +25690,8 @@
         "cmf_20": -0.0562,
         "net_flow_5d": -453934041.99,
         "net_flow_20d": -341253487.78,
-        "net_flow_5d_zh": "-4.54億USD",
-        "net_flow_20d_zh": "-3.41億USD",
+        "net_flow_5d_zh": "流出 -4.54億USD",
+        "net_flow_20d_zh": "流出 -3.41億USD",
         "net_flow_ratio_5d_pct": -59.6,
         "net_flow_ratio_20d_pct": -5.7,
         "up_down_vol_ratio_5d": 0.1,
@@ -25700,7 +25700,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "OUTFLOW",
         "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -4.54億USD (-60%) · CMF -0.06"
+        "summary_zh": "偏空流出｜20日 流出 -3.41億USD · 5日 流出 -4.54億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-11",
@@ -26597,8 +26597,8 @@
         "cmf_20": -0.0107,
         "net_flow_5d": -12435812.15,
         "net_flow_20d": -99219351.1,
-        "net_flow_5d_zh": "-1244萬USD",
-        "net_flow_20d_zh": "-9922萬USD",
+        "net_flow_5d_zh": "流出 -1244萬USD",
+        "net_flow_20d_zh": "流出 -9922萬USD",
         "net_flow_ratio_5d_pct": -0.7,
         "net_flow_ratio_20d_pct": -0.8,
         "up_down_vol_ratio_5d": 0.49,
@@ -26607,7 +26607,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "NEUTRAL",
         "flow_zh": "資金平衡",
-        "summary_zh": "資金平衡｜5日 -1244萬USD (-1%) · CMF -0.01"
+        "summary_zh": "資金平衡｜20日 流出 -9922萬USD · 5日 流出 -1244萬USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-10",
@@ -27499,8 +27499,8 @@
         "cmf_20": 0.0074,
         "net_flow_5d": 2783047.15,
         "net_flow_20d": 125531647.96,
-        "net_flow_5d_zh": "+278萬HKD",
-        "net_flow_20d_zh": "+1.26億HKD",
+        "net_flow_5d_zh": "流入 +278萬HKD",
+        "net_flow_20d_zh": "流入 +1.26億HKD",
         "net_flow_ratio_5d_pct": 0.3,
         "net_flow_ratio_20d_pct": 1.1,
         "up_down_vol_ratio_5d": 1.02,
@@ -27509,7 +27509,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "NEUTRAL",
         "flow_zh": "資金平衡",
-        "summary_zh": "資金平衡｜5日 +278萬HKD (+0%) · CMF +0.01"
+        "summary_zh": "資金平衡｜20日 流入 +1.26億HKD · 5日 流入 +278萬HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-18",
@@ -28398,8 +28398,8 @@
         "cmf_20": -0.064,
         "net_flow_5d": -714976312.89,
         "net_flow_20d": -601558325.94,
-        "net_flow_5d_zh": "-7.15億USD",
-        "net_flow_20d_zh": "-6.02億USD",
+        "net_flow_5d_zh": "流出 -7.15億USD",
+        "net_flow_20d_zh": "流出 -6.02億USD",
         "net_flow_ratio_5d_pct": -52.9,
         "net_flow_ratio_20d_pct": -6.3,
         "up_down_vol_ratio_5d": 0.33,
@@ -28408,7 +28408,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -7.15億USD (-53%) · CMF -0.06"
+        "summary_zh": "主力淨流出｜20日 流出 -6.02億USD · 5日 流出 -7.15億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-01-21",
@@ -29333,8 +29333,8 @@
         "cmf_20": -0.0731,
         "net_flow_5d": -8267226.64,
         "net_flow_20d": -1112033035.67,
-        "net_flow_5d_zh": "-827萬USD",
-        "net_flow_20d_zh": "-11.12億USD",
+        "net_flow_5d_zh": "流出 -827萬USD",
+        "net_flow_20d_zh": "流出 -11.12億USD",
         "net_flow_ratio_5d_pct": -0.3,
         "net_flow_ratio_20d_pct": -6.7,
         "up_down_vol_ratio_5d": 0.49,
@@ -29343,7 +29343,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "OUTFLOW",
         "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -827萬USD (-0%) · CMF -0.07"
+        "summary_zh": "偏空流出｜20日 流出 -11.12億USD · 5日 流出 -827萬USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-30",
@@ -30239,8 +30239,8 @@
         "cmf_20": -0.1847,
         "net_flow_5d": -118040870.52,
         "net_flow_20d": -718794863.26,
-        "net_flow_5d_zh": "-1.18億USD",
-        "net_flow_20d_zh": "-7.19億USD",
+        "net_flow_5d_zh": "流出 -1.18億USD",
+        "net_flow_20d_zh": "流出 -7.19億USD",
         "net_flow_ratio_5d_pct": -19.9,
         "net_flow_ratio_20d_pct": -18.3,
         "up_down_vol_ratio_5d": 0.15,
@@ -30249,7 +30249,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -1.18億USD (-20%) · CMF -0.18"
+        "summary_zh": "主力淨流出｜20日 流出 -7.19億USD · 5日 流出 -1.18億USD"
       },
       "earnings_watch": {
         "earnings_date": "2027-02-18",
@@ -31149,8 +31149,8 @@
         "cmf_20": 0.4607,
         "net_flow_5d": 819972323.97,
         "net_flow_20d": 7526579714.56,
-        "net_flow_5d_zh": "+8.20億HKD",
-        "net_flow_20d_zh": "+75.27億HKD",
+        "net_flow_5d_zh": "流入 +8.20億HKD",
+        "net_flow_20d_zh": "流入 +75.27億HKD",
         "net_flow_ratio_5d_pct": 35.5,
         "net_flow_ratio_20d_pct": 46.0,
         "up_down_vol_ratio_5d": 0.69,
@@ -31159,7 +31159,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +8.20億HKD (+36%) · CMF +0.46"
+        "summary_zh": "主力淨流入｜20日 流入 +75.27億HKD · 5日 流入 +8.20億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-04",
@@ -32060,8 +32060,8 @@
         "cmf_20": 0.2408,
         "net_flow_5d": -25414050.23,
         "net_flow_20d": 1599847537.01,
-        "net_flow_5d_zh": "-2541萬HKD",
-        "net_flow_20d_zh": "+16.00億HKD",
+        "net_flow_5d_zh": "流出 -2541萬HKD",
+        "net_flow_20d_zh": "流入 +16.00億HKD",
         "net_flow_ratio_5d_pct": -3.1,
         "net_flow_ratio_20d_pct": 24.1,
         "up_down_vol_ratio_5d": 0.21,
@@ -32070,7 +32070,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 -2541萬HKD (-3%) · CMF +0.24"
+        "summary_zh": "主力淨流入｜20日 流入 +16.00億HKD · 5日 流出 -2541萬HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-25",
@@ -32973,17 +32973,17 @@
         "cmf_20": 0.0363,
         "net_flow_5d": -617644429.1,
         "net_flow_20d": 320049445.12,
-        "net_flow_5d_zh": "-6.18億HKD",
-        "net_flow_20d_zh": "+3.20億HKD",
+        "net_flow_5d_zh": "流出 -6.18億HKD",
+        "net_flow_20d_zh": "流入 +3.20億HKD",
         "net_flow_ratio_5d_pct": -55.8,
         "net_flow_ratio_20d_pct": 4.1,
         "up_down_vol_ratio_5d": 0.35,
         "up_down_vol_ratio_20d": 0.94,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "OUTFLOW",
-        "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -6.18億HKD (-56%) · CMF +0.04"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +3.20億HKD · 5日 流出 -6.18億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-19",
@@ -33881,17 +33881,17 @@
         "cmf_20": 0.0327,
         "net_flow_5d": -126640545.96,
         "net_flow_20d": 173152587.55,
-        "net_flow_5d_zh": "-1.27億HKD",
-        "net_flow_20d_zh": "+1.73億HKD",
+        "net_flow_5d_zh": "流出 -1.27億HKD",
+        "net_flow_20d_zh": "流入 +1.73億HKD",
         "net_flow_ratio_5d_pct": -23.7,
         "net_flow_ratio_20d_pct": 3.4,
         "up_down_vol_ratio_5d": 2.24,
         "up_down_vol_ratio_20d": 1.56,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "OUTFLOW",
-        "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -1.27億HKD (-24%) · CMF +0.03"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +1.73億HKD · 5日 流出 -1.27億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-04",
@@ -34792,8 +34792,8 @@
         "cmf_20": -0.0145,
         "net_flow_5d": -441431350.5,
         "net_flow_20d": -33459354.34,
-        "net_flow_5d_zh": "-4.41億HKD",
-        "net_flow_20d_zh": "-3346萬HKD",
+        "net_flow_5d_zh": "流出 -4.41億HKD",
+        "net_flow_20d_zh": "流出 -3346萬HKD",
         "net_flow_ratio_5d_pct": -53.9,
         "net_flow_ratio_20d_pct": -0.5,
         "up_down_vol_ratio_5d": 0.34,
@@ -34802,7 +34802,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "OUTFLOW",
         "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 -4.41億HKD (-54%) · CMF -0.01"
+        "summary_zh": "偏空流出｜20日 流出 -3346萬HKD · 5日 流出 -4.41億HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-23",
@@ -35691,17 +35691,17 @@
         "cmf_20": 0.0999,
         "net_flow_5d": -75615747.18,
         "net_flow_20d": 503074378.65,
-        "net_flow_5d_zh": "-7562萬HKD",
-        "net_flow_20d_zh": "+5.03億HKD",
+        "net_flow_5d_zh": "流出 -7562萬HKD",
+        "net_flow_20d_zh": "流入 +5.03億HKD",
         "net_flow_ratio_5d_pct": -7.7,
         "net_flow_ratio_20d_pct": 10.2,
         "up_down_vol_ratio_5d": 1.62,
         "up_down_vol_ratio_20d": 2.1,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 -7562萬HKD (-8%) · CMF +0.10"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +5.03億HKD · 5日 流出 -7562萬HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -36631,17 +36631,17 @@
         "cmf_20": -0.0309,
         "net_flow_5d": 89909284.46,
         "net_flow_20d": -94304965.55,
-        "net_flow_5d_zh": "+8991萬HKD",
-        "net_flow_20d_zh": "-9430萬HKD",
+        "net_flow_5d_zh": "流入 +8991萬HKD",
+        "net_flow_20d_zh": "流出 -9430萬HKD",
         "net_flow_ratio_5d_pct": 17.7,
         "net_flow_ratio_20d_pct": -2.6,
         "up_down_vol_ratio_5d": 3.45,
         "up_down_vol_ratio_20d": 0.68,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +8991萬HKD (+18%) · CMF -0.03"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -9430萬HKD · 5日 流入 +8991萬HKD"
       },
       "earnings_watch": {
         "earnings_date": "2027-03-30",
@@ -37532,8 +37532,8 @@
         "cmf_20": -0.0659,
         "net_flow_5d": 38292382.56,
         "net_flow_20d": -343529671.81,
-        "net_flow_5d_zh": "+3829萬USD",
-        "net_flow_20d_zh": "-3.44億USD",
+        "net_flow_5d_zh": "流入 +3829萬USD",
+        "net_flow_20d_zh": "流出 -3.44億USD",
         "net_flow_ratio_5d_pct": 4.9,
         "net_flow_ratio_20d_pct": -5.9,
         "up_down_vol_ratio_5d": 0.09,
@@ -37542,7 +37542,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "OUTFLOW",
         "flow_zh": "偏空流出",
-        "summary_zh": "偏空流出｜5日 +3829萬USD (+5%) · CMF -0.07"
+        "summary_zh": "偏空流出｜20日 流出 -3.44億USD · 5日 流入 +3829萬USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -38469,8 +38469,8 @@
         "cmf_20": -0.1567,
         "net_flow_5d": -2701713.45,
         "net_flow_20d": -541970426.68,
-        "net_flow_5d_zh": "-270萬USD",
-        "net_flow_20d_zh": "-5.42億USD",
+        "net_flow_5d_zh": "流出 -270萬USD",
+        "net_flow_20d_zh": "流出 -5.42億USD",
         "net_flow_ratio_5d_pct": -0.6,
         "net_flow_ratio_20d_pct": -15.2,
         "up_down_vol_ratio_5d": 0.47,
@@ -38479,7 +38479,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -270萬USD (-1%) · CMF -0.16"
+        "summary_zh": "主力淨流出｜20日 流出 -5.42億USD · 5日 流出 -270萬USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -39377,8 +39377,8 @@
         "cmf_20": 0.1263,
         "net_flow_5d": 199748481.59,
         "net_flow_20d": 2348596244.19,
-        "net_flow_5d_zh": "+2.00億USD",
-        "net_flow_20d_zh": "+23.49億USD",
+        "net_flow_5d_zh": "流入 +2.00億USD",
+        "net_flow_20d_zh": "流入 +23.49億USD",
         "net_flow_ratio_5d_pct": 10.4,
         "net_flow_ratio_20d_pct": 12.7,
         "up_down_vol_ratio_5d": 1.67,
@@ -39387,7 +39387,7 @@
         "obv_trend_zh": "OBV 橫行平衡",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +2.00億USD (+10%) · CMF +0.13"
+        "summary_zh": "主力淨流入｜20日 流入 +23.49億USD · 5日 流入 +2.00億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -40285,17 +40285,17 @@
         "cmf_20": 0.0551,
         "net_flow_5d": -16846792.42,
         "net_flow_20d": 73474067.99,
-        "net_flow_5d_zh": "-1685萬USD",
-        "net_flow_20d_zh": "+7347萬USD",
+        "net_flow_5d_zh": "流出 -1685萬USD",
+        "net_flow_20d_zh": "流入 +7347萬USD",
         "net_flow_ratio_5d_pct": -8.0,
         "net_flow_ratio_20d_pct": 5.5,
         "up_down_vol_ratio_5d": 1.31,
         "up_down_vol_ratio_20d": 0.87,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 -1685萬USD (-8%) · CMF +0.06"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +7347萬USD · 5日 流出 -1685萬USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -41201,17 +41201,17 @@
         "cmf_20": -0.2846,
         "net_flow_5d": 101138185.47,
         "net_flow_20d": -930661253.22,
-        "net_flow_5d_zh": "+1.01億USD",
-        "net_flow_20d_zh": "-9.31億USD",
+        "net_flow_5d_zh": "流入 +1.01億USD",
+        "net_flow_20d_zh": "流出 -9.31億USD",
         "net_flow_ratio_5d_pct": 20.2,
         "net_flow_ratio_20d_pct": -28.1,
         "up_down_vol_ratio_5d": 0.97,
         "up_down_vol_ratio_20d": 0.71,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1.01億USD (+20%) · CMF -0.28"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -9.31億USD · 5日 流入 +1.01億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -42101,17 +42101,17 @@
         "cmf_20": -0.1324,
         "net_flow_5d": 153713393.88,
         "net_flow_20d": -917573692.75,
-        "net_flow_5d_zh": "+1.54億USD",
-        "net_flow_20d_zh": "-9.18億USD",
+        "net_flow_5d_zh": "流入 +1.54億USD",
+        "net_flow_20d_zh": "流出 -9.18億USD",
         "net_flow_ratio_5d_pct": 16.5,
         "net_flow_ratio_20d_pct": -12.9,
         "up_down_vol_ratio_5d": 0.65,
         "up_down_vol_ratio_20d": 0.89,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1.54億USD (+17%) · CMF -0.13"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -9.18億USD · 5日 流入 +1.54億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -43001,17 +43001,17 @@
         "cmf_20": -0.0426,
         "net_flow_5d": 170732166.1,
         "net_flow_20d": -205141232.74,
-        "net_flow_5d_zh": "+1.71億USD",
-        "net_flow_20d_zh": "-2.05億USD",
+        "net_flow_5d_zh": "流入 +1.71億USD",
+        "net_flow_20d_zh": "流出 -2.05億USD",
         "net_flow_ratio_5d_pct": 12.7,
         "net_flow_ratio_20d_pct": -3.7,
         "up_down_vol_ratio_5d": 0.27,
         "up_down_vol_ratio_20d": 0.68,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1.71億USD (+13%) · CMF -0.04"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -2.05億USD · 5日 流入 +1.71億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -43901,8 +43901,8 @@
         "cmf_20": -0.3177,
         "net_flow_5d": -115363717.08,
         "net_flow_20d": -680274159.52,
-        "net_flow_5d_zh": "-1.15億USD",
-        "net_flow_20d_zh": "-6.80億USD",
+        "net_flow_5d_zh": "流出 -1.15億USD",
+        "net_flow_20d_zh": "流出 -6.80億USD",
         "net_flow_ratio_5d_pct": -28.3,
         "net_flow_ratio_20d_pct": -31.5,
         "up_down_vol_ratio_5d": 0.14,
@@ -43911,7 +43911,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -1.15億USD (-28%) · CMF -0.32"
+        "summary_zh": "主力淨流出｜20日 流出 -6.80億USD · 5日 流出 -1.15億USD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -44807,17 +44807,17 @@
         "cmf_20": 0.09,
         "net_flow_5d": -911890696.57,
         "net_flow_20d": 3733388048.0,
-        "net_flow_5d_zh": "-9.12億HKD",
-        "net_flow_20d_zh": "+37.33億HKD",
+        "net_flow_5d_zh": "流出 -9.12億HKD",
+        "net_flow_20d_zh": "流入 +37.33億HKD",
         "net_flow_ratio_5d_pct": -20.1,
         "net_flow_ratio_20d_pct": 9.4,
         "up_down_vol_ratio_5d": 0.68,
         "up_down_vol_ratio_20d": 0.86,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 -9.12億HKD (-20%) · CMF +0.09"
+        "flow_status": "DIVERGENT_PULLBACK",
+        "flow_zh": "20日流入・5日轉流出",
+        "summary_zh": "20日流入・5日轉流出｜20日 流入 +37.33億HKD · 5日 流出 -9.12億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -45707,8 +45707,8 @@
         "cmf_20": 0.2245,
         "net_flow_5d": 240598862.55,
         "net_flow_20d": 1207236233.29,
-        "net_flow_5d_zh": "+2.41億HKD",
-        "net_flow_20d_zh": "+12.07億HKD",
+        "net_flow_5d_zh": "流入 +2.41億HKD",
+        "net_flow_20d_zh": "流入 +12.07億HKD",
         "net_flow_ratio_5d_pct": 39.6,
         "net_flow_ratio_20d_pct": 22.6,
         "up_down_vol_ratio_5d": 3.0,
@@ -45717,7 +45717,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +2.41億HKD (+40%) · CMF +0.22"
+        "summary_zh": "主力淨流入｜20日 流入 +12.07億HKD · 5日 流入 +2.41億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -46621,8 +46621,8 @@
         "cmf_20": 0.1463,
         "net_flow_5d": 171672414.37,
         "net_flow_20d": 1037446672.0,
-        "net_flow_5d_zh": "+1.72億HKD",
-        "net_flow_20d_zh": "+10.37億HKD",
+        "net_flow_5d_zh": "流入 +1.72億HKD",
+        "net_flow_20d_zh": "流入 +10.37億HKD",
         "net_flow_ratio_5d_pct": 15.2,
         "net_flow_ratio_20d_pct": 14.8,
         "up_down_vol_ratio_5d": 3.0,
@@ -46631,7 +46631,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +1.72億HKD (+15%) · CMF +0.15"
+        "summary_zh": "主力淨流入｜20日 流入 +10.37億HKD · 5日 流入 +1.72億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -47497,8 +47497,8 @@
         "cmf_20": -0.2243,
         "net_flow_5d": -635006632.24,
         "net_flow_20d": -1473148263.3,
-        "net_flow_5d_zh": "-6.35億HKD",
-        "net_flow_20d_zh": "-14.73億HKD",
+        "net_flow_5d_zh": "流出 -6.35億HKD",
+        "net_flow_20d_zh": "流出 -14.73億HKD",
         "net_flow_ratio_5d_pct": -60.9,
         "net_flow_ratio_20d_pct": -21.3,
         "up_down_vol_ratio_5d": 0.47,
@@ -47507,7 +47507,7 @@
         "obv_trend_zh": "OBV 派發下降",
         "flow_status": "STRONG_OUTFLOW",
         "flow_zh": "主力淨流出",
-        "summary_zh": "主力淨流出｜5日 -6.35億HKD (-61%) · CMF -0.22"
+        "summary_zh": "主力淨流出｜20日 流出 -14.73億HKD · 5日 流出 -6.35億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -48411,17 +48411,17 @@
         "cmf_20": -0.0542,
         "net_flow_5d": 19615603.85,
         "net_flow_20d": -110693947.05,
-        "net_flow_5d_zh": "+1962萬HKD",
-        "net_flow_20d_zh": "-1.11億HKD",
+        "net_flow_5d_zh": "流入 +1962萬HKD",
+        "net_flow_20d_zh": "流出 -1.11億HKD",
         "net_flow_ratio_5d_pct": 8.5,
         "net_flow_ratio_20d_pct": -4.9,
         "up_down_vol_ratio_5d": 0.88,
         "up_down_vol_ratio_20d": 0.63,
         "obv_trend": "DISTRIBUTING",
         "obv_trend_zh": "OBV 派發下降",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1962萬HKD (+8%) · CMF -0.05"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -1.11億HKD · 5日 流入 +1962萬HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -49295,8 +49295,8 @@
         "cmf_20": 0.1146,
         "net_flow_5d": 270424916.13,
         "net_flow_20d": 658169597.89,
-        "net_flow_5d_zh": "+2.70億HKD",
-        "net_flow_20d_zh": "+6.58億HKD",
+        "net_flow_5d_zh": "流入 +2.70億HKD",
+        "net_flow_20d_zh": "流入 +6.58億HKD",
         "net_flow_ratio_5d_pct": 31.8,
         "net_flow_ratio_20d_pct": 12.6,
         "up_down_vol_ratio_5d": 3.21,
@@ -49305,7 +49305,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +2.70億HKD (+32%) · CMF +0.11"
+        "summary_zh": "主力淨流入｜20日 流入 +6.58億HKD · 5日 流入 +2.70億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -50232,8 +50232,8 @@
         "cmf_20": 0.404,
         "net_flow_5d": 50929931.45,
         "net_flow_20d": 6264653152.67,
-        "net_flow_5d_zh": "+5093萬HKD",
-        "net_flow_20d_zh": "+62.65億HKD",
+        "net_flow_5d_zh": "流入 +5093萬HKD",
+        "net_flow_20d_zh": "流入 +62.65億HKD",
         "net_flow_ratio_5d_pct": 4.4,
         "net_flow_ratio_20d_pct": 40.4,
         "up_down_vol_ratio_5d": 0.87,
@@ -50242,7 +50242,7 @@
         "obv_trend_zh": "OBV 吸籌上升",
         "flow_status": "STRONG_INFLOW",
         "flow_zh": "主力淨流入",
-        "summary_zh": "主力淨流入｜5日 +5093萬HKD (+4%) · CMF +0.40"
+        "summary_zh": "主力淨流入｜20日 流入 +62.65億HKD · 5日 流入 +5093萬HKD"
       },
       "earnings_watch": {
         "earnings_date": null,
@@ -51108,17 +51108,17 @@
         "cmf_20": -0.082,
         "net_flow_5d": 157617389.52,
         "net_flow_20d": -958014749.25,
-        "net_flow_5d_zh": "+1.58億HKD",
-        "net_flow_20d_zh": "-9.58億HKD",
+        "net_flow_5d_zh": "流入 +1.58億HKD",
+        "net_flow_20d_zh": "流出 -9.58億HKD",
         "net_flow_ratio_5d_pct": 17.3,
         "net_flow_ratio_20d_pct": -8.0,
         "up_down_vol_ratio_5d": 2.96,
         "up_down_vol_ratio_20d": 1.44,
         "obv_trend": "ACCUMULATING",
         "obv_trend_zh": "OBV 吸籌上升",
-        "flow_status": "INFLOW",
-        "flow_zh": "偏多流入",
-        "summary_zh": "偏多流入｜5日 +1.58億HKD (+17%) · CMF -0.08"
+        "flow_status": "DIVERGENT_REBOUND",
+        "flow_zh": "20日流出・5日轉流入",
+        "summary_zh": "20日流出・5日轉流入｜20日 流出 -9.58億HKD · 5日 流入 +1.58億HKD"
       },
       "earnings_watch": {
         "earnings_date": null,

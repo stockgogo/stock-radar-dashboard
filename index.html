@@ -159,15 +159,15 @@
           <button type="button" class="btn market-btn" data-market="US">美股 US</button>
         </div>
         <div class="seg" role="tablist">
-          <button type="button" class="btn style-btn" data-style="swing">中線 80%</button>
-          <button type="button" class="btn style-btn" data-style="short_term">短炒 20%</button>
+          <button type="button" class="btn style-btn" data-style="swing">中線</button>
+          <button type="button" class="btn style-btn" data-style="short_term">短炒</button>
         </div>
         <div class="extra-bar" id="extra-bar">
           <input type="search" id="search-input" class="input" placeholder="搜尋代號或名稱…" style="width:140px;" />
           <select id="sort-select" class="select">
             <option value="score">排序：綜合評分</option>
             <option value="grade">排序：評級 (SS→E)</option>
-            <option value="rr">排序：中線 R:R</option>
+            <option value="rr">排序：風險回報比</option>
             <option value="target">排序：目標空間 %</option>
           </select>
           <button type="button" class="btn" id="color-btn">綠漲紅跌</button>
@@ -229,6 +229,39 @@
         if (Math.abs(val) >= 1e8) return (val / 1e8).toFixed(2) + " 億 " + cur;
         if (Math.abs(val) >= 1e4) return (val / 1e4).toFixed(1) + " 萬 " + cur;
         return val.toLocaleString() + " " + cur;
+      }
+      function fmtCompactFlow(val) {
+        if (typeof val !== "number" || !isFinite(val)) return { text: "缺失", col: "var(--muted)" };
+        if (Math.abs(val) < 1e-6) return { text: "持平 0", col: "var(--muted)" };
+        const pos = val > 0;
+        const absV = Math.abs(val);
+        let amt = "";
+        if (absV >= 1e8) amt = (absV / 1e8).toFixed(1) + "億";
+        else if (absV >= 1e4) amt = Math.round(absV / 1e4) + "萬";
+        else amt = Math.round(absV).toLocaleString();
+        return {
+          text: (pos ? "流入 +" : "流出 -") + amt,
+          col: pos ? "var(--success)" : "var(--error)"
+        };
+      }
+      function flowValColor(val) {
+        if (typeof val !== "number" || !isFinite(val) || Math.abs(val) < 1e-6) return "var(--muted)";
+        return val > 0 ? "var(--success)" : "var(--error)";
+      }
+      function flowStatusColor(status) {
+        if (status === "STRONG_INFLOW" || status === "INFLOW") return "var(--success)";
+        if (status === "STRONG_OUTFLOW" || status === "OUTFLOW") return "var(--error)";
+        if (status === "DIVERGENT_PULLBACK" || status === "DIVERGENT_REBOUND") return "var(--warning)";
+        return "var(--muted)";
+      }
+      function rrBadgeHTML(s, isWarn) {
+        const rr = Number((s.levels || {}).rr_ratio);
+        if (!isFinite(rr) || rr <= 0) return "";
+        if (isWarn) return "";
+        if (rr >= 3.0) return `<span class="badge" style="color:var(--warning);border-color:var(--warning);">🔥 風報比 1:${rr.toFixed(1)} (高)</span>`;
+        if (rr >= 2.5) return `<span class="badge" style="color:var(--success);border-color:var(--success);">🟢 風報比 1:${rr.toFixed(1)} (中)</span>`;
+        if (rr >= 2.0) return `<span class="badge" style="color:var(--primary);border-color:var(--primary);">🔵 風報比 1:${rr.toFixed(1)} (合格)</span>`;
+        return `<span class="badge" style="color:var(--error);border-color:var(--error);">🚫 風報比 1:${rr.toFixed(1)} (不足)</span>`;
       }
       const GRADE_FALLBACK = {
         SS: { code: "SS", label_zh: "SS級", emoji: "👑", color_hex: "#eab308", rank: 0 },
@@ -410,7 +443,7 @@
         return src.filter(s => {
           if (s.market !== state.market) return false;
           if ((s.style_mode || "swing") !== state.style) return false;
-          if (state.filter === "top" && s.highlight_tier !== "TOP_HIGHLIGHT") return false;
+          if (state.filter === "top" && !(((s.levels || {}).rr_ratio || 0) >= 3.0)) return false;
           if (state.filter === "vcp" && !(s.has_vcp || (s.patterns || []).some(p => String(p.code || "").startsWith("vcp_")))) return false;
           if (state.filter === "123" && !(s.patterns || []).some(p => String(p.code || "").includes("123"))) return false;
           if (state.filter === "2b" && !(s.patterns || []).some(p => String(p.code || "").includes("2b"))) return false;
@@ -433,13 +466,13 @@
 
       function renderKPIs() {
         const items = (DATA.items || []).filter(s => s.market === state.market && (s.style_mode || "swing") === state.style);
-        const top = items.filter(s => s.highlight_tier === "TOP_HIGHLIGHT");
+        const top = items.filter(s => ((s.levels || {}).rr_ratio || 0) >= 3.0);
         const warns = (DATA.warning_items || []).filter(s => s.market === state.market && (s.style_mode || "swing") === state.style);
         const st = (DATA.stats_by_market || {})[state.market] || {};
         const blockedN = (st.blocked_low_rr != null) ? st.blocked_low_rr : (DATA.blocked_items || []).filter(s => s.market === state.market).length;
         document.getElementById("kpi-strip").innerHTML = `
           <div class="kpi" data-kpi="all"><div class="kpi-lbl">🟢 買入機會</div><div class="kpi-val" style="color:var(--success);">${items.length} 檔</div></div>
-          <div class="kpi" data-kpi="top"><div class="kpi-lbl">🔥 頂級 R:R≥3</div><div class="kpi-val" style="color:var(--warning);">${top.length} 檔</div></div>
+          <div class="kpi" data-kpi="top"><div class="kpi-lbl">🔥 高風報 (1:3+)</div><div class="kpi-val" style="color:var(--warning);">${top.length} 檔</div></div>
           <div class="kpi" data-kpi="warnings"><div class="kpi-lbl">🔴 見頂警報</div><div class="kpi-val" style="color:var(--error);">${warns.length} 檔</div></div>
           <div class="kpi" data-kpi="blocked"><div class="kpi-lbl">🚫 低風報攔截</div><div class="kpi-val" style="color:var(--muted);">${blockedN} 檔</div></div>`;
         document.querySelectorAll(".kpi").forEach(el => el.addEventListener("click", () => { state.filter = el.dataset.kpi; renderBoard(); }));
@@ -448,7 +481,7 @@
       function renderChips() {
         const defs = [
           ["all", "🟢 全部買入"],
-          ["top", "🔥 頂級 (R:R≥3)"],
+          ["top", "🔥 高風報 (1:3+)"],
           ["vcp", "🎯 VCP 形態/回踩"],
           ["123", "123 反轉"],
           ["2b", "2B 反轉"],
@@ -470,18 +503,19 @@
           return;
         }
         box.innerHTML = items.map(s => {
-          const lv = s.levels || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
-          const rr = lv.rr_ratio;
+          const lv = s.levels || {}, pr = s.price || {}, bt = s.backtest || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
           const g = gradeMeta(s);
           const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
-          const rrCol = isWarn ? "var(--error)" : ((rr >= 3) ? "var(--warning)" : ((rr >= 2) ? "var(--success)" : "var(--error)"));
           const btTxt = bt.samples > 0 ? `勝率 ${Math.round(bt.structural_win_rate_pct || 0)}% / ${(bt.avg_r >= 0 ? "+" : "")}${Number(bt.avg_r || 0).toFixed(2)}R (n=${bt.samples})` : "樣本不足";
-          const mfCol = (mf.flow_status === "STRONG_INFLOW" || mf.flow_status === "INFLOW") ? "var(--success)" : ((mf.flow_status === "STRONG_OUTFLOW" || mf.flow_status === "OUTFLOW") ? "var(--error)" : "var(--muted)");
-          const mfTxt = mf.flow_zh ? `${mf.flow_zh} ${mf.net_flow_5d_zh || ""}` : "資金平衡";
+          const f20 = fmtCompactFlow(mf.net_flow_20d);
+          const f5 = fmtCompactFlow(mf.net_flow_5d);
           const badges = (s.patterns || []).slice(0, 2).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`;
           const ewBadge = ew.has_anomaly
             ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚡ 業績前異動</span>`
             : (ew.is_upcoming ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚠️ ${ew.days_to_earnings}日放榜</span>` : "");
+          const scorePillHTML = isWarn
+            ? `<div class="score-pill" style="border-color:var(--error);color:var(--error);"><span style="font-size:11px;font-weight:700;margin-right:3px;">下跌風險</span><strong style="font-size:15px;">${fmt(s.score, 1)}</strong><span style="font-size:11px;opacity:0.85;">/100</span></div>`
+            : `<div class="score-pill"><strong style="font-size:15px;">${fmt(s.score, 0)}</strong><span class="muted">/100</span></div>`;
           return `
             <button type="button" class="stock-card" data-symbol="${esc(s.symbol)}" style="border-left-color:${tierColor(s.highlight_tier, g.code)};">
               <div class="row" style="align-items:flex-start;">
@@ -492,20 +526,25 @@
                     <span class="muted">${esc(s.name)}</span>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
-                    ${s.highlight_tier === "TOP_HIGHLIGHT" ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">🔥 頂級</span>` : ""}
+                    ${rrBadgeHTML(s, isWarn)}
                     ${isWarn ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🔴 見頂警報</span>` : ""}
                     ${s.has_vcp ? `<span class="badge" style="color:var(--cyan);border-color:var(--cyan);">🎯 VCP</span>` : ""}
-                    ${s.highlight_tier === "BLOCKED_LOW_RR" ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🚫 已攔截</span>` : ""}
                     ${ewBadge}
                     ${badges}
                   </div>
                 </div>
-                <div class="score-pill"><strong style="font-size:15px;">${fmt(s.score, 0)}</strong><span class="muted">/100</span></div>
+                ${scorePillHTML}
               </div>
               <div class="metrics-3">
-                <div><div class="muted">${isWarn ? "防守空間 R:R" : "中線風報比"}</div><div style="font-weight:800;color:${rrCol};margin-top:2px;">1 : ${fmt(rr, 2)}</div></div>
+                <div><div class="muted">現價</div><div style="font-weight:800;margin-top:2px;">${fmt(pr.close)} <span class="muted" style="font-weight:600;">${esc(s.currency || "")}</span></div></div>
                 <div><div class="muted">止蝕 / 目標</div><div style="font-weight:700;margin-top:2px;">-${fmt(lv.sl_pct, 1, "%")} / ${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")}</div></div>
-                <div><div class="muted">5日資金流</div><div style="font-weight:700;color:${mfCol};margin-top:2px;">${esc(mfTxt)}</div></div>
+                <div>
+                  <div class="muted">資金流</div>
+                  <div style="font-weight:700;font-size:11px;line-height:1.4;margin-top:2px;">
+                    <div style="color:${f20.col};">20日 ${esc(f20.text)}</div>
+                    <div style="color:${f5.col};">5日 ${esc(f5.text)}</div>
+                  </div>
+                </div>
               </div>
               <div class="row muted"><span>2年回測：${esc(btTxt)}</span><span style="color:var(--primary);font-weight:700;">詳情與K線 →</span></div>
             </button>`;
@@ -555,7 +594,9 @@
         const fwdRows = Object.entries(bt.forward_horizons || {}).map(([k, st]) => `
           <tr><td><strong>${esc(k)}</strong></td><td>${fmt(st.win_rate_pct, 0, "%")}</td><td>${st.avg_return_pct >= 0 ? "+" : ""}${fmt(st.avg_return_pct, 1, "%")}</td><td style="color:var(--success);">+${fmt(st.avg_mfe_pct, 1, "%")}</td><td style="color:var(--error);">${fmt(st.avg_mae_pct, 1, "%")}</td></tr>`).join("");
 
-        const mfCol = (mf.flow_status === "STRONG_INFLOW" || mf.flow_status === "INFLOW") ? "var(--success)" : ((mf.flow_status === "STRONG_OUTFLOW" || mf.flow_status === "OUTFLOW") ? "var(--error)" : "var(--fg)");
+        const mfStatusCol = flowStatusColor(mf.flow_status);
+        const f20Col = flowValColor(mf.net_flow_20d);
+        const f5Col = flowValColor(mf.net_flow_5d);
         const vcpNote = s.svcp ? `<div style="color:var(--cyan);font-size:12px;font-weight:700;">🎯 ${esc(s.svcp.name_zh || "VCP")}｜樞紐位 ${fmt(s.svcp.pivot)}｜收縮 ${(s.svcp.contractions || []).map(x => x + "%").join(" → ")}</div>` : "";
         const prof = s.profile || {};
         const profBadge = prof.badge_zh || s.sector || "";
@@ -573,9 +614,10 @@
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 ${gradeBadgeHTML(s)}
                 ${isWarn ? `<span class="badge" style="color:var(--error);border-color:var(--error);">🔴 見頂／轉弱警報</span>` : `<span class="badge" style="color:var(--success);border-color:var(--success);">🟢 看多觀察</span>`}
+                ${rrBadgeHTML(s, isWarn)}
                 ${(s.patterns || []).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`}
               </div>
-              <strong>綜合評分 ${fmt(s.score, 1)} / 100</strong>
+              ${isWarn ? `<strong style="color:var(--error);">下跌風險 ${fmt(s.score, 1)} / 100</strong>` : `<strong>綜合評分 ${fmt(s.score, 1)} / 100</strong>`}
             </div>
             ${vcpNote}
             ${s.blocked_reason ? `<div style="color:var(--error);font-size:12px;font-weight:700;">🚫 ${esc(s.blocked_reason)}</div>` : ""}
@@ -593,10 +635,10 @@
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="row"><strong style="font-size:13px;">資金流入／流出與業績雷達</strong><strong style="color:${mfCol};font-size:12px;">${esc(mf.flow_zh || "資金平衡")}</strong></div>
+            <div class="row"><strong style="font-size:13px;">資金流入／流出與業績雷達</strong><strong style="color:${mfStatusCol};font-size:12px;">${esc(mf.flow_zh || "資金平衡")}</strong></div>
             <div class="grid-4">
-              <div class="tile"><div class="tile-lbl">5日估算淨流</div><div class="tile-val" style="font-size:13px;color:${mfCol};">${esc(mf.net_flow_5d_zh || "N/A")}</div></div>
-              <div class="tile"><div class="tile-lbl">20日估算淨流</div><div class="tile-val" style="font-size:13px;">${esc(mf.net_flow_20d_zh || "N/A")}</div></div>
+              <div class="tile"><div class="tile-lbl">20日估算淨流</div><div class="tile-val" style="font-size:13px;color:${f20Col};">${esc(mf.net_flow_20d_zh || "N/A")}</div></div>
+              <div class="tile"><div class="tile-lbl">5日估算淨流</div><div class="tile-val" style="font-size:13px;color:${f5Col};">${esc(mf.net_flow_5d_zh || "N/A")}</div></div>
               <div class="tile"><div class="tile-lbl">CMF(20)｜OBV</div><div class="tile-val" style="font-size:12px;">${typeof mf.cmf_20 === "number" ? (mf.cmf_20 >= 0 ? "+" : "") + mf.cmf_20.toFixed(2) : "N/A"}｜${esc(mf.obv_trend_zh || "平衡")}</div></div>
               <div class="tile"><div class="tile-lbl">下次放榜日</div><div class="tile-val" style="font-size:12px;color:${ew.is_upcoming || ew.has_anomaly ? "var(--warning)" : "var(--fg)"};">${esc(ew.earnings_date || "暫無紀錄")}${typeof ew.days_to_earnings === "number" ? ` (${ew.days_to_earnings}日)` : ""}</div></div>
             </div>
@@ -604,19 +646,19 @@
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="row"><strong style="font-size:13px;">${isWarn ? "防守／回撤參考價位" : "中線交易計劃"}</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">R:R = 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
+            <div class="row"><strong style="font-size:13px;">${isWarn ? "防守／回撤參考價位" : "交易計劃"}</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">風險回報比 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
             <div class="grid-4">
               <div class="tile"><div class="tile-lbl">現價</div><div class="tile-val">${fmt(pr.close)} ${esc(s.currency)}</div></div>
               <div class="tile"><div class="tile-lbl">動態止蝕 SL</div><div class="tile-val" style="color:var(--error);">${fmt(lv.stop_loss)} (-${fmt(lv.sl_pct, 1, "%")})</div></div>
               <div class="tile"><div class="tile-lbl">2R 賣一半鎖利</div><div class="tile-val" style="color:var(--primary);">${fmt(lv.target_2r)}</div></div>
-              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 中線目標"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")})</div></div>
+              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 目標價"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")})</div></div>
             </div>
             ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端關鍵位 T1：${fmt(lv.t1_resistance)} (${isWarn ? "-" : "+"}${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
             ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">黃金比率 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <strong style="font-size:13px;">綜合評分 6 項拆解（白話版）</strong>
+            <strong style="font-size:13px;">${isWarn ? "下跌風險 6 項拆解（白話版）" : "綜合評分 6 項拆解（白話版）"}</strong>
             ${(s.score_items || []).map(it => {
               const pct = it.max ? Math.min(100, Math.round((it.score / it.max) * 100)) : 0;
               const col = pct >= 75 ? "var(--success)" : (pct >= 50 ? "var(--primary)" : "var(--warning)");

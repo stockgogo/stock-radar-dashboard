@@ -311,7 +311,11 @@
         const cDn = state.hkRedUp ? getCSS("--success") : getCSS("--error");
         const cGreen = getCSS("--success"), cRed = getCSS("--error"), cWarn = getCSS("--warning"), cCyan = getCSS("--cyan"), cPurple = getCSS("--purple"), cGold = "#eab308";
         const lv = s.levels || {};
+        const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
         const sl = Number(lv.stop_loss), t2 = Number(lv.t2_target), t1 = Number(lv.t1_resistance), r2 = Number(lv.target_2r), close = Number((s.price || {}).close);
+        const ovRes = (typeof lv.overhead_resistance === "number" && isFinite(lv.overhead_resistance)) ? Number(lv.overhead_resistance) : sl;
+        const sup1 = (typeof lv.support_near === "number" && isFinite(lv.support_near)) ? Number(lv.support_near) : t1;
+        const sup2 = (typeof lv.support_deep === "number" && isFinite(lv.support_deep)) ? Number(lv.support_deep) : t2;
         const vcpPiv = s.svcp && isFinite(Number(s.svcp.pivot)) ? Number(s.svcp.pivot) : NaN;
         const fibObj = s.fib || {};
         const fib618 = isFinite(Number(fibObj.fib_618)) ? Number(fibObj.fib_618) : NaN;
@@ -319,7 +323,8 @@
         const W = 680, H = 275, padL = 10, padR = 122, padT = 18, padB = 24;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         let vals = bars.flatMap(b => [b.l, b.h]);
-        [sl, t2, r2, vcpPiv, fib618].forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
+        const extraVals = isWarn ? [ovRes, sup1, sup2, fib618] : [sl, t2, r2, vcpPiv, fib618];
+        extraVals.forEach(v => { if (isFinite(v) && v > 0) vals.push(v); });
         let minP = Math.min(...vals), maxP = Math.max(...vals);
         const span = Math.max(maxP - minP, 0.01);
         minP -= span * 0.08; maxP += span * 0.08;
@@ -336,8 +341,13 @@
         }
         if (state.layers.bands && isFinite(close)) {
           const bx0 = xOf(Math.max(0, bars.length - 10)), bx1 = W - padR;
-          if (isFinite(t2)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(t2)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(t2) - yOf(close)).toFixed(1)}" fill="${cGreen}" fill-opacity="0.14"/>`;
-          if (isFinite(sl)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(sl)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(sl) - yOf(close)).toFixed(1)}" fill="${cRed}" fill-opacity="0.14"/>`;
+          if (isWarn) {
+            if (isFinite(ovRes)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(ovRes)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(ovRes) - yOf(close)).toFixed(1)}" fill="${cRed}" fill-opacity="0.13"/>`;
+            if (isFinite(sup2)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(sup2)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(sup2) - yOf(close)).toFixed(1)}" fill="${cCyan}" fill-opacity="0.10"/>`;
+          } else {
+            if (isFinite(t2)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(t2)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(t2) - yOf(close)).toFixed(1)}" fill="${cGreen}" fill-opacity="0.14"/>`;
+            if (isFinite(sl)) out += `<rect x="${bx0.toFixed(1)}" y="${Math.min(yOf(close), yOf(sl)).toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${Math.abs(yOf(sl) - yOf(close)).toFixed(1)}" fill="${cRed}" fill-opacity="0.14"/>`;
+          }
         }
         if (state.layers.ma20) {
           const pts = bars.map((b, i) => (typeof b.ma20 === "number" && isFinite(b.ma20)) ? `${xOf(i).toFixed(1)},${yOf(b.ma20).toFixed(1)}` : null).filter(Boolean);
@@ -391,16 +401,27 @@
           }
         }
         const levelLines = [];
-        if (isFinite(t2)) levelLines.push({ lbl: `T2 ${t2.toFixed(t2 >= 100 ? 1 : 2)}`, p: t2, col: cGreen, dash: "" });
-        if (isFinite(vcpPiv) && state.layers.pattern) levelLines.push({ lbl: `VCP ${vcpPiv.toFixed(vcpPiv >= 100 ? 1 : 2)}`, p: vcpPiv, col: cCyan, dash: "6,3" });
-        if (isFinite(fib618) && state.layers.fib) {
-          const fRole = fibObj.role_zh === "阻力" ? "阻" : (fibObj.role_zh === "支持" ? "支" : "");
-          levelLines.push({ lbl: `0.618${fRole} ${fib618.toFixed(fib618 >= 100 ? 1 : 2)}`, p: fib618, col: cGold, dash: "2,3" });
+        if (isWarn) {
+          if (isFinite(ovRes)) levelLines.push({ lbl: `阻力 ${ovRes.toFixed(ovRes >= 100 ? 1 : 2)}`, p: ovRes, col: cRed, dash: "4,3" });
+          if (isFinite(fib618) && state.layers.fib) {
+            const fRole = fibObj.role_zh === "阻力" ? "阻" : (fibObj.role_zh === "支持" ? "支" : "");
+            levelLines.push({ lbl: `0.618${fRole} ${fib618.toFixed(fib618 >= 100 ? 1 : 2)}`, p: fib618, col: cGold, dash: "2,3" });
+          }
+          const supSame = isFinite(sup1) && isFinite(sup2) && Math.abs(sup1 - sup2) / Math.max(Math.abs(sup2), 1e-6) < 0.005;
+          if (!supSame && isFinite(sup1)) levelLines.push({ lbl: `支持1 ${sup1.toFixed(sup1 >= 100 ? 1 : 2)}`, p: sup1, col: cWarn, dash: "5,3" });
+          if (isFinite(sup2)) levelLines.push({ lbl: `抄底區 ${sup2.toFixed(sup2 >= 100 ? 1 : 2)}`, p: sup2, col: cCyan, dash: "6,3" });
+        } else {
+          if (isFinite(t2)) levelLines.push({ lbl: `T2 ${t2.toFixed(t2 >= 100 ? 1 : 2)}`, p: t2, col: cGreen, dash: "" });
+          if (isFinite(vcpPiv) && state.layers.pattern) levelLines.push({ lbl: `VCP ${vcpPiv.toFixed(vcpPiv >= 100 ? 1 : 2)}`, p: vcpPiv, col: cCyan, dash: "6,3" });
+          if (isFinite(fib618) && state.layers.fib) {
+            const fRole = fibObj.role_zh === "阻力" ? "阻" : (fibObj.role_zh === "支持" ? "支" : "");
+            levelLines.push({ lbl: `0.618${fRole} ${fib618.toFixed(fib618 >= 100 ? 1 : 2)}`, p: fib618, col: cGold, dash: "2,3" });
+          }
+          if (isFinite(r2)) levelLines.push({ lbl: `2R ${r2.toFixed(r2 >= 100 ? 1 : 2)}`, p: r2, col: cCyan, dash: "3,3" });
+          const t1Same = Boolean(lv.t1_equals_t2) || (isFinite(t1) && isFinite(t2) && Math.abs(t1 - t2) / Math.max(Math.abs(t2), 1e-6) < 0.001);
+          if (!t1Same && isFinite(t1)) levelLines.push({ lbl: `T1 ${t1.toFixed(t1 >= 100 ? 1 : 2)}`, p: t1, col: cWarn, dash: "5,3" });
+          if (isFinite(sl)) levelLines.push({ lbl: `SL ${sl.toFixed(sl >= 100 ? 1 : 2)}`, p: sl, col: cRed, dash: "4,3" });
         }
-        if (isFinite(r2)) levelLines.push({ lbl: `2R ${r2.toFixed(r2 >= 100 ? 1 : 2)}`, p: r2, col: cCyan, dash: "3,3" });
-        const t1Same = Boolean(lv.t1_equals_t2) || (isFinite(t1) && isFinite(t2) && Math.abs(t1 - t2) / Math.max(Math.abs(t2), 1e-6) < 0.001);
-        if (!t1Same && isFinite(t1)) levelLines.push({ lbl: `T1 ${t1.toFixed(t1 >= 100 ? 1 : 2)}`, p: t1, col: cWarn, dash: "5,3" });
-        if (isFinite(sl)) levelLines.push({ lbl: `SL ${sl.toFixed(sl >= 100 ? 1 : 2)}`, p: sl, col: cRed, dash: "4,3" });
         levelLines.sort((a, b) => b.p - a.p);
         const placed = [];
         levelLines.forEach(item => {
@@ -454,13 +475,14 @@
           }
           return true;
         }).sort((a, b) => {
+          const isWarnView = state.filter === "warnings";
           if (state.sort === "grade") {
-            const dr = gradeMeta(a).rank - gradeMeta(b).rank;
-            return dr !== 0 ? dr : ((b.score || 0) - (a.score || 0));
+            const dr = isWarnView ? (gradeMeta(b).rank - gradeMeta(a).rank) : (gradeMeta(a).rank - gradeMeta(b).rank);
+            return dr !== 0 ? dr : (isWarnView ? ((a.score || 0) - (b.score || 0)) : ((b.score || 0) - (a.score || 0)));
           }
           if (state.sort === "rr") return ((b.levels || {}).rr_ratio || 0) - ((a.levels || {}).rr_ratio || 0);
           if (state.sort === "target") return ((b.levels || {}).t2_pct || 0) - ((a.levels || {}).t2_pct || 0);
-          return (b.score || 0) - (a.score || 0);
+          return isWarnView ? ((a.score || 0) - (b.score || 0)) : ((b.score || 0) - (a.score || 0));
         });
       }
 
@@ -513,9 +535,15 @@
           const ewBadge = ew.has_anomaly
             ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚡ 業績前異動</span>`
             : (ew.is_upcoming ? `<span class="badge" style="color:var(--warning);border-color:var(--warning);">⚠️ ${ew.days_to_earnings}日放榜</span>` : "");
-          const scorePillHTML = isWarn
-            ? `<div class="score-pill" style="border-color:var(--error);color:var(--error);"><span style="font-size:11px;font-weight:700;margin-right:3px;">下跌風險</span><strong style="font-size:15px;">${fmt(s.score, 1)}</strong><span style="font-size:11px;opacity:0.85;">/100</span></div>`
+          const scoreNum = Number(s.score || 0);
+          const scorePillHTML = (isWarn || scoreNum < 45)
+            ? `<div class="score-pill" style="border-color:var(--error);color:var(--error);"><strong style="font-size:15px;">${fmt(s.score, 0)}</strong><span style="font-size:11px;opacity:0.85;">/100</span></div>`
             : `<div class="score-pill"><strong style="font-size:15px;">${fmt(s.score, 0)}</strong><span class="muted">/100</span></div>`;
+          const ovPct = (typeof lv.overhead_pct === "number" && isFinite(lv.overhead_pct)) ? lv.overhead_pct : lv.sl_pct;
+          const dipPct = (typeof lv.support_deep_pct === "number" && isFinite(lv.support_deep_pct)) ? lv.support_deep_pct : lv.t2_pct;
+          const midMetricHTML = isWarn
+            ? `<div><div class="muted">阻力 / 抄底支持</div><div style="font-weight:700;margin-top:2px;"><span style="color:var(--error);">+${fmt(ovPct, 1, "%")}</span> / <span style="color:var(--cyan);">-${fmt(dipPct, 1, "%")}</span></div></div>`
+            : `<div><div class="muted">止蝕 / 目標</div><div style="font-weight:700;margin-top:2px;">-${fmt(lv.sl_pct, 1, "%")} / +${fmt(lv.t2_pct, 1, "%")}</div></div>`;
           return `
             <button type="button" class="stock-card" data-symbol="${esc(s.symbol)}" style="border-left-color:${tierColor(s.highlight_tier, g.code)};">
               <div class="row" style="align-items:flex-start;">
@@ -537,7 +565,7 @@
               </div>
               <div class="metrics-3">
                 <div><div class="muted">現價</div><div style="font-weight:800;margin-top:2px;">${fmt(pr.close)} <span class="muted" style="font-weight:600;">${esc(s.currency || "")}</span></div></div>
-                <div><div class="muted">止蝕 / 目標</div><div style="font-weight:700;margin-top:2px;">-${fmt(lv.sl_pct, 1, "%")} / ${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")}</div></div>
+                ${midMetricHTML}
                 <div>
                   <div class="muted">資金流</div>
                   <div style="font-weight:700;font-size:11px;line-height:1.4;margin-top:2px;">
@@ -578,7 +606,7 @@
         const lv = s.levels || {}, pr = s.price || {}, bp = s.breakout_prob || {}, bt = s.backtest || {}, f = s.fundamentals || {}, mf = s.money_flow || {}, ew = s.earnings_watch || {};
         const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
         const t1Same = Boolean(lv.t1_equals_t2) || (typeof lv.t1_resistance === "number" && typeof lv.t2_target === "number" && Math.abs(lv.t1_resistance - lv.t2_target) / Math.max(Math.abs(lv.t2_target), 1e-6) < 0.001);
-        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123/VCP 結構線"], ["fib", "黃金比率 0.618"], ["bands", "SL/2R/T2 色帶"], ["ma20", "20MA 移動止損"]];
+        const layerDefs = [["dow", "道氏高低點"], ["pattern", "2B/123/VCP 結構線"], ["fib", "黃金比率 0.618"], ["bands", isWarn ? "阻力/抄底帶" : "SL/2R/T2 色帶"], ["ma20", "20MA 均線"]];
         const factorMap = { volume_ratio: "突破量能倍數", candle_body_wick: "K線實體強度", mtf_alignment: "跨週期一致度", thrust_extension: "突破幅度乖離", momentum_confirm: "動能指標確認" };
         const probHTML = bp.has_event ? `
           <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
@@ -607,6 +635,63 @@
             ${profSummary ? `<div style="font-size:13px;line-height:1.55;color:var(--fg);opacity:0.92;">${esc(profSummary)}</div>` : ""}
           </div>` : "";
 
+        const scoreItems = s.score_items || [];
+        const fundItem = scoreItems.find(x => x.key === "fundamental_quality");
+        const techSc = (typeof s.tech_score === "number" && isFinite(s.tech_score))
+          ? s.tech_score
+          : scoreItems.filter(x => x.key !== "fundamental_quality").reduce((acc, x) => acc + (Number(x.score) || 0), 0);
+        const fundSc = (typeof s.fundamental_score === "number" && isFinite(s.fundamental_score))
+          ? s.fundamental_score
+          : (fundItem ? (Number(fundItem.score) || 0) : 0);
+        const scoreValNum = Number(s.score || 0);
+        const scoreHeadCol = (isWarn || scoreValNum < 45) ? "var(--error)" : (scoreValNum >= 75 ? "var(--success)" : "var(--fg)");
+
+        const ovRes = (typeof lv.overhead_resistance === "number" && isFinite(lv.overhead_resistance)) ? lv.overhead_resistance : lv.stop_loss;
+        const ovPct = (typeof lv.overhead_pct === "number" && isFinite(lv.overhead_pct)) ? lv.overhead_pct : lv.sl_pct;
+        const sup1 = (typeof lv.support_near === "number" && isFinite(lv.support_near)) ? lv.support_near : lv.t1_resistance;
+        const sup1Pct = (typeof lv.support_near_pct === "number" && isFinite(lv.support_near_pct)) ? lv.support_near_pct : lv.t1_pct;
+        const sup2 = (typeof lv.support_deep === "number" && isFinite(lv.support_deep)) ? lv.support_deep : lv.t2_target;
+        const sup2Pct = (typeof lv.support_deep_pct === "number" && isFinite(lv.support_deep_pct)) ? lv.support_deep_pct : lv.t2_pct;
+
+        const planCardHTML = isWarn ? `
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row">
+              <strong style="font-size:13px;">持貨防守與低位抄底觀察區（純做多視角）</strong>
+              <strong style="color:var(--error);font-size:12px;">見頂警報・暫勿追高</strong>
+            </div>
+            <div class="grid-4">
+              <div class="tile"><div class="tile-lbl">現價</div><div class="tile-val">${fmt(pr.close)} ${esc(s.currency)}</div></div>
+              <div class="tile"><div class="tile-lbl">上方阻力（化解位）</div><div class="tile-val" style="color:var(--error);">${fmt(ovRes)} (+${fmt(ovPct, 1, "%")})</div></div>
+              <div class="tile"><div class="tile-lbl">近端支持位（防守）</div><div class="tile-val" style="color:var(--warning);">${fmt(sup1)} (-${fmt(sup1Pct, 1, "%")})</div></div>
+              <div class="tile"><div class="tile-lbl">深跌抄底觀察區</div><div class="tile-val" style="color:var(--cyan);">${fmt(sup2)} (-${fmt(sup2Pct, 1, "%")})</div></div>
+            </div>
+            <div class="muted">純做多參考：持貨可留意反彈近上方阻力減倉防守；未持貨暫勿追高，耐心待回落至支持／抄底觀察區再評估轉強訊號。</div>
+            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">黃金比率 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
+          </div>` : `
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row"><strong style="font-size:13px;">交易計劃</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">風險回報比 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
+            <div class="grid-4">
+              <div class="tile"><div class="tile-lbl">現價</div><div class="tile-val">${fmt(pr.close)} ${esc(s.currency)}</div></div>
+              <div class="tile"><div class="tile-lbl">動態止蝕 SL</div><div class="tile-val" style="color:var(--error);">${fmt(lv.stop_loss)} (-${fmt(lv.sl_pct, 1, "%")})</div></div>
+              <div class="tile"><div class="tile-lbl">2R 賣一半鎖利</div><div class="tile-val" style="color:var(--primary);">${fmt(lv.target_2r)}</div></div>
+              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 目標價"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (+${fmt(lv.t2_pct, 1, "%")})</div></div>
+            </div>
+            ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端關鍵位 T1：${fmt(lv.t1_resistance)} (+${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
+            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">黃金比率 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
+          </div>`;
+
+        const fcfTrend = String(f.fcf_trend || "").toUpperCase();
+        const fcfCol = (fcfTrend === "TURNED_POSITIVE" || fcfTrend === "GROWING" || fcfTrend === "FLAT" || fcfTrend === "POSITIVE_ONLY")
+          ? "var(--success)"
+          : (fcfTrend === "DECLINING" ? "var(--warning)"
+            : ((fcfTrend === "TURNED_NEGATIVE" || fcfTrend === "CONSECUTIVE_NEGATIVE" || fcfTrend === "NEGATIVE_ONLY") ? "var(--error)"
+              : ((typeof f.free_cash_flow === "number" && isFinite(f.free_cash_flow)) ? (f.free_cash_flow > 0 ? "var(--success)" : "var(--error)") : "var(--muted)")));
+        const fcfDisplay = f.fcf_summary_zh
+          ? f.fcf_summary_zh
+          : ((typeof f.free_cash_flow === "number" && isFinite(f.free_cash_flow))
+            ? fmtMoney(f.free_cash_flow, s.currency)
+            : (f.is_etf ? "ETF 不適用" : "待下次收盤掃描更新"));
+
         document.getElementById("modal-body").innerHTML = `
           ${profileCardHTML}
           <div class="card" style="display:flex;flex-direction:column;gap:6px;">
@@ -617,7 +702,7 @@
                 ${rrBadgeHTML(s, isWarn)}
                 ${(s.patterns || []).map(p => `<span class="badge">${esc(p.name_zh)}</span>`).join("") || `<span class="badge">觀察</span>`}
               </div>
-              ${isWarn ? `<strong style="color:var(--error);">下跌風險 ${fmt(s.score, 1)} / 100</strong>` : `<strong>綜合評分 ${fmt(s.score, 1)} / 100</strong>`}
+              <strong style="color:${scoreHeadCol};">綜合評分 ${fmt(s.score, 1)} / 100</strong>
             </div>
             ${vcpNote}
             ${s.blocked_reason ? `<div style="color:var(--error);font-size:12px;font-weight:700;">🚫 ${esc(s.blocked_reason)}</div>` : ""}
@@ -645,23 +730,16 @@
             ${ew.summary_zh ? `<div class="muted" style="color:${ew.has_anomaly || ew.is_upcoming ? "var(--warning)" : "var(--muted)"};font-weight:${ew.has_anomaly ? "700" : "400"};">${esc(ew.summary_zh)}</div>` : ""}
           </div>
 
-          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="row"><strong style="font-size:13px;">${isWarn ? "防守／回撤參考價位" : "交易計劃"}</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">風險回報比 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
-            <div class="grid-4">
-              <div class="tile"><div class="tile-lbl">現價</div><div class="tile-val">${fmt(pr.close)} ${esc(s.currency)}</div></div>
-              <div class="tile"><div class="tile-lbl">動態止蝕 SL</div><div class="tile-val" style="color:var(--error);">${fmt(lv.stop_loss)} (-${fmt(lv.sl_pct, 1, "%")})</div></div>
-              <div class="tile"><div class="tile-lbl">2R 賣一半鎖利</div><div class="tile-val" style="color:var(--primary);">${fmt(lv.target_2r)}</div></div>
-              <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 目標價"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (${isWarn ? "-" : "+"}${fmt(lv.t2_pct, 1, "%")})</div></div>
-            </div>
-            ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端關鍵位 T1：${fmt(lv.t1_resistance)} (${isWarn ? "-" : "+"}${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
-            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">黃金比率 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
-          </div>
+          ${planCardHTML}
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <strong style="font-size:13px;">${isWarn ? "下跌風險 6 項拆解（白話版）" : "綜合評分 6 項拆解（白話版）"}</strong>
-            ${(s.score_items || []).map(it => {
+            <div class="row">
+              <strong style="font-size:13px;">綜合評分拆解（技術 70% ＋ 基本面 30%）</strong>
+              <span class="muted">技術 ${fmt(techSc, 1)}/70 · 基本面 ${fmt(fundSc, 1)}/30</span>
+            </div>
+            ${scoreItems.map(it => {
               const pct = it.max ? Math.min(100, Math.round((it.score / it.max) * 100)) : 0;
-              const col = pct >= 75 ? "var(--success)" : (pct >= 50 ? "var(--primary)" : "var(--warning)");
+              const col = pct >= 75 ? "var(--success)" : (pct >= 55 ? "var(--primary)" : (pct >= 35 ? "var(--warning)" : "var(--error)"));
               return `<div><div class="row" style="font-size:12px;"><strong>${esc(it.label)}</strong><span>${fmt(it.score, 1)} / ${it.max}</span></div><div class="bar-track" style="margin:4px 0;"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div><div class="muted">${esc(it.reason)}</div></div>`;
             }).join("")}
           </div>
@@ -680,14 +758,15 @@
             ${fwdRows ? `<div class="table-wrap"><table><thead><tr><th>觀察期</th><th>勝率</th><th>平均報酬</th><th>最大升幅 MFE</th><th>最大回撤 MAE</th></tr></thead><tbody>${fwdRows}</tbody></table></div>` : ""}
           </div>
 
-          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
-            <strong style="font-size:13px;">基本面摘要</strong>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <strong style="font-size:13px;">基本面摘要（佔總分 30%）</strong>
             <div class="grid-4">
               <div class="tile"><div class="tile-lbl">市值</div><div class="tile-val" style="font-size:12px;">${fmtMoney(f.market_cap, s.currency)}</div></div>
               <div class="tile"><div class="tile-lbl">20日均額</div><div class="tile-val" style="font-size:12px;">${fmtMoney(pr.avg_turnover_20, s.currency)}</div></div>
               <div class="tile"><div class="tile-lbl">P/E｜ROE</div><div class="tile-val" style="font-size:12px;">${fmt(f.pe_ratio, 1)}｜${typeof f.roe === "number" ? (f.roe * 100).toFixed(1) + "%" : "NaN"}</div></div>
-              <div class="tile"><div class="tile-lbl">年增｜D/E</div><div class="tile-val" style="font-size:12px;">${typeof f.revenue_growth === "number" ? (f.revenue_growth * 100).toFixed(1) + "%" : "NaN"}｜${fmt(f.debt_to_equity, 1, "%")}</div></div>
+              <div class="tile"><div class="tile-lbl">營收年增｜D/E</div><div class="tile-val" style="font-size:12px;">${typeof f.revenue_growth === "number" ? (f.revenue_growth * 100).toFixed(1) + "%" : "NaN"}｜${fmt(f.debt_to_equity, 1, "%")}</div></div>
             </div>
+            <div class="tile"><div class="tile-lbl">自由現金流 FCF（正負與按年升跌）</div><div class="tile-val" style="font-size:12px;color:${fcfCol};">${esc(fcfDisplay)}</div></div>
             ${(s.fundamental_notes || []).length ? `<div class="muted">${(s.fundamental_notes || []).map(esc).join(" ｜ ")}</div>` : ""}
           </div>`;
 

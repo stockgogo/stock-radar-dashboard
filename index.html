@@ -189,7 +189,7 @@
     </div>
   </div>
 
-  <script src="dashboard_data.js?v=20270102071847"></script>
+  <script src="dashboard_data.js?v=20270102134125"></script>
   <script>
     (function () {
       const DATA = window.STOCK_RADAR_DATA || { generated_at: "", market_climates: {}, stats_by_market: {}, items: [], warning_items: [], blocked_items: [] };
@@ -322,13 +322,14 @@
         const cGreen = getCSS("--success"), cRed = getCSS("--error"), cWarn = getCSS("--warning"), cCyan = getCSS("--cyan"), cPurple = getCSS("--purple"), cGold = "#eab308";
         const lv = s.levels || {};
         const isWarn = s.signal_side === "bearish_warning" || s.highlight_tier === "TOP_WARNING" || s.highlight_tier === "PRE_WARNING";
-        const sl = Number(lv.stop_loss), t2 = Number(lv.t2_target), t1 = Number(lv.t1_resistance), r2 = Number(lv.target_2r), close = Number((s.price || {}).close);
-        const ovRes = (typeof lv.overhead_resistance === "number" && isFinite(lv.overhead_resistance)) ? Number(lv.overhead_resistance) : sl;
-        const sup1 = (typeof lv.support_near === "number" && isFinite(lv.support_near)) ? Number(lv.support_near) : t1;
-        const sup2 = (typeof lv.support_deep === "number" && isFinite(lv.support_deep)) ? Number(lv.support_deep) : t2;
-        const vcpPiv = s.svcp && isFinite(Number(s.svcp.pivot)) ? Number(s.svcp.pivot) : NaN;
+        const _num = v => (typeof v === "number" && isFinite(v)) ? v : NaN;
+        const sl = _num(lv.stop_loss), t2 = _num(lv.t2_target), t1 = _num(lv.t1_resistance), r2 = _num(lv.target_2r), close = _num((s.price || {}).close);
+        const ovRes = isFinite(_num(lv.overhead_resistance)) ? _num(lv.overhead_resistance) : sl;
+        const sup1 = isFinite(_num(lv.support_near)) ? _num(lv.support_near) : t1;
+        const sup2 = isFinite(_num(lv.support_deep)) ? _num(lv.support_deep) : t2;
+        const vcpPiv = s.svcp ? _num(s.svcp.pivot) : NaN;
         const fibObj = s.fib || {};
-        const fib618 = isFinite(Number(fibObj.fib_618)) ? Number(fibObj.fib_618) : NaN;
+        const fib618 = _num(fibObj.fib_618);
 
         const W = 680, H = 275, padL = 10, padR = 122, padT = 18, padB = 24;
         const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -680,7 +681,7 @@
               <div class="tile"><div class="tile-lbl">深跌抄底觀察區</div><div class="tile-val" style="color:var(--cyan);">${fmt(sup2)} (-${fmt(sup2Pct, 1, "%")})</div></div>
             </div>
             <div class="muted">純做多參考：持貨可留意反彈近上方阻力減倉防守；未持貨暫勿追高，耐心待回落至支持／抄底觀察區再評估轉強訊號。</div>
-            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">斐波 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
+            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">斐波 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong>（現價 ${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")}）｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
           </div>` : `
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
             <div class="row"><strong style="font-size:13px;">交易計劃</strong><strong style="color:${lv.rr_ratio >= 3 ? "var(--warning)" : (lv.rr_ratio >= 2 ? "var(--success)" : "var(--error)")};">風險回報比 1 : ${fmt(lv.rr_ratio, 2)}</strong></div>
@@ -691,7 +692,7 @@
               <div class="tile"><div class="tile-lbl">${t1Same ? "目標價 (已合併)" : "T2 目標價"}</div><div class="tile-val" style="color:var(--success);">${fmt(lv.t2_target)} (+${fmt(lv.t2_pct, 1, "%")})</div></div>
             </div>
             ${(!t1Same && typeof lv.t1_resistance === "number" && isFinite(lv.t1_resistance)) ? `<div class="muted">近端關鍵位 T1：${fmt(lv.t1_resistance)} (+${fmt(lv.t1_pct, 1, "%")})${lv.t1_near_warning ? " — ⚠️ 近端壓力較近，留意突破確認。" : ""}</div>` : ""}
-            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">斐波 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong> (${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")})｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
+            ${(s.fib && typeof s.fib.fib_618 === "number" && isFinite(s.fib.fib_618)) ? `<div class="muted" style="color:#eab308;">斐波 0.618 ${esc(s.fib.role_zh || "關鍵位")}：<strong>${fmt(s.fib.fib_618)}</strong>（現價 ${s.fib.dist_pct >= 0 ? "+" : ""}${fmt(s.fib.dist_pct, 1, "%")}）｜波段區間 ${fmt(s.fib.swing_low)} – ${fmt(s.fib.swing_high)}</div>` : ""}
           </div>`;
 
         const fcfTrend = String(f.fcf_trend || "").toUpperCase();
